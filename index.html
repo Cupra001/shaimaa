@@ -54,7 +54,7 @@
 
     <div class="overlay" id="overlay" hidden>
         <div class="envelopeWrap">
-            <div class="flightAssembly">
+            <div class="flightAssembly" id="flightAssembly">
                 <div class="wings" aria-hidden="true">
                     <img class="wing wingLeft" src="wing.png" alt="" />
                     <img class="wing wingRight" src="wing.png" alt="" />
@@ -77,6 +77,13 @@
                     <div class="whisper-box">
                         <p class="whisper-text" id="whisperText">أنتِ أجمل صدفة وأغلى نعمة في حياتي ✨</p>
                         <button type="button" class="whisper-btn" id="whisperBtn">همسة جديدة لقلبك 💌</button>
+                    </div>
+
+                    <!-- زر فتح قلب الحب بجميع لغات العالم داخل الرسالة -->
+                    <div class="heart-trigger-wrap">
+                        <button type="button" class="open-heart-btn" id="openHeartBtn">
+                            <span>افتحي قلب اللغات 💖</span>
+                        </button>
                     </div>
 
                     <p class="letterSign pink-glow">دائماً وأبداً، من:</p>
@@ -104,6 +111,29 @@
                 </div>
             </div>
 
+            <!-- عرض قلب الحب بجميع لغات العالم داخل الرسالة -->
+            <div class="heart-view" id="heartView" hidden>
+                <div class="heart-stage-card theme-red font-ruqaa" id="heartStageCard">
+                    <!-- خلفية النجوم والشرارات التفاعلية -->
+                    <canvas id="sparkleCanvas" aria-hidden="true"></canvas>
+
+                    <!-- خطوط المسارات القلبية الخافتة -->
+                    <svg id="heartGuides" class="heart-guides" aria-hidden="true"></svg>
+
+                    <!-- حاوية الكلمات المتحركة على شكل القلب -->
+                    <div id="wordsLayer" class="words-layer"></div>
+
+                    <!-- البطاقة الوسطية داخل القلب -->
+                    <div class="center-card" id="centerCard" aria-live="polite">
+                        <span class="center-pulse" aria-hidden="true">❤</span>
+                        <h3 class="center-phrase" id="centerPhrase">أحبك</h3>
+                        <p class="center-lang" id="centerLang">العربية</p>
+                        <span class="center-hint">مرّري المؤشر أو اضغطي على أي كلمة</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شريط التحكم: الصوت وبجانبه زر الإعدادات -->
             <div class="actions">
                 <div class="audio-control-wrap" id="audioControlWrap">
                     <button type="button" class="muteBtn" id="muteBtn" title="كتم / تشغيل"
@@ -115,8 +145,76 @@
                         value="0.85" title="مستوى الصوت" aria-label="مستوى الصوت" />
                     <span class="volume-value" id="volumeValue" dir="ltr">85%</span>
                 </div>
+
+                <button type="button" class="settingsBtn" id="settingsBtn" title="الإعدادات"
+                    aria-label="فتح أو إغلاق الإعدادات" aria-expanded="false">
+                    <span class="settings-gear" aria-hidden="true">⚙️</span>
+                    <span class="settings-label">الإعدادات</span>
+                </button>
+
+                <button type="button" class="backLetterBtn" id="backToLetterBtn" hidden>العودة للرسالة 💌</button>
                 <button type="button" class="closeBtn" id="closeBtn">إغلاق الرسالة 🌸</button>
             </div>
+        </div>
+
+        <!-- لوحة الإعدادات المدمجة (تكون مغلقة افتراضياً عند فتح الرسالة أو القلب) -->
+        <div class="settings-panel" id="settingsPanel" role="dialog" aria-label="تخصيص القلب والرسالة" hidden>
+            <div class="settings-header">
+                <span class="settings-title">⚙️ تخصيص القلب والرسالة</span>
+                <div class="settings-header-actions">
+                    <button type="button" class="btn-play" id="togglePlayBtn">إيقاف مؤقت</button>
+                    <button type="button" class="settings-close-btn" id="closeSettingsBtn"
+                        aria-label="إغلاق الإعدادات">✕</button>
+                </div>
+            </div>
+
+            <!-- التحكم بالسرعة -->
+            <div class="setting-row">
+                <div class="setting-label-row">
+                    <label for="speedRange" class="setting-label">سرعة الانسياب</label>
+                    <span class="setting-val" id="speedValue" dir="ltr">1.0x</span>
+                </div>
+                <input type="range" id="speedRange" class="setting-slider" dir="ltr" min="0.2" max="2.5" step="0.1"
+                    value="1" />
+            </div>
+
+            <!-- اختيار نمط الخط -->
+            <div class="setting-row">
+                <span class="setting-label">نمط الخط</span>
+                <div class="chip-grid" data-control="font">
+                    <button type="button" class="chip active" data-value="font-ruqaa">رقعة فني</button>
+                    <button type="button" class="chip" data-value="font-amiri">أميري كلاسيكي</button>
+                    <button type="button" class="chip" data-value="font-modern">عصري ناعم</button>
+                </div>
+            </div>
+
+            <!-- اختيار لوحة الألوان -->
+            <div class="setting-row">
+                <span class="setting-label">لوحة الألوان</span>
+                <div class="chip-grid" data-control="theme">
+                    <button type="button" class="chip active" data-value="theme-red">أحمر رومانسي</button>
+                    <button type="button" class="chip" data-value="theme-pink">وردي حالم</button>
+                    <button type="button" class="chip" data-value="theme-gold">ذهبي ملكي</button>
+                    <button type="button" class="chip" data-value="theme-rainbow">قوس قزح ناعم</button>
+                </div>
+            </div>
+
+            <!-- اتجاه الكلمات -->
+            <div class="setting-row">
+                <span class="setting-label">اتجاه الكلمات</span>
+                <div class="chip-grid" data-control="orientation">
+                    <button type="button" class="chip active" data-value="horizontal">أفقي مقروء</button>
+                    <button type="button" class="chip" data-value="tangent">مائل مع القلب</button>
+                </div>
+            </div>
+
+            <!-- تساقط الورد -->
+            <div class="setting-row setting-toggle-row">
+                <label for="toggleRosesRain" class="setting-label">تساقط الورد</label>
+                <input type="checkbox" id="toggleRosesRain" class="setting-switch" checked />
+            </div>
+
+            <button type="button" class="reset-settings-btn" id="resetSettingsBtn">إعادة الضبط ↺</button>
         </div>
 
         <!-- طبقة تساقط الورد من فوق الكلام والرسالة -->

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;900&family=Great+Vibes&family=Reem+Kufi:wght@600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,600&family=Great+Vibes&family=Marhey:wght@400;600&family=Reem+Kufi:wght@600;700&family=Tajawal:wght@400;500;700&display=swap');
 
 :root {
     --rose-size: 86px;
@@ -296,7 +296,7 @@ body {
     perspective: 1000px;
 }
 
-/* --- بطاقة الدخول (متجاوبة للهاتف والآيباد والكمبيوتر) --- */
+/* --- بطاقة الدخول --- */
 .card {
     position: relative;
     width: 100%;
@@ -607,7 +607,7 @@ body {
     flex-direction: column;
     align-items: center;
     width: 100%;
-    max-width: min(680px, 96vw);
+    max-width: min(760px, 96vw);
     margin: auto;
     animation: popIn 0.75s cubic-bezier(0.2, 0.9, 0.3, 1.15);
 }
@@ -890,6 +890,294 @@ body {
     transform: scale(0.97);
 }
 
+/* زر فتح قلب اللغات داخل الرسالة */
+.heart-trigger-wrap {
+    margin: 8px 0 10px;
+}
+
+.open-heart-btn {
+    width: 100%;
+    padding: 9px 16px;
+    border-radius: 14px;
+    border: 1.5px solid rgba(255, 230, 240, 0.8);
+    background: linear-gradient(135deg, rgba(255, 77, 136, 0.9), rgba(255, 143, 177, 0.88), rgba(255, 190, 92, 0.88));
+    color: #ffffff;
+    font-family: 'Cairo', sans-serif;
+    font-size: clamp(12.5px, 2.8vw, 14.5px);
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(255, 77, 136, 0.45);
+    text-shadow: 0 1px 4px rgba(60, 10, 35, 0.55);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.open-heart-btn:hover {
+    transform: translateY(-1px) scale(1.02);
+    box-shadow: 0 8px 24px rgba(255, 90, 150, 0.65);
+    filter: brightness(1.06);
+}
+
+.open-heart-btn:active {
+    transform: scale(0.98);
+}
+
+/* ================= قلب الحب بجميع لغات العالم داخل الرسالة ================= */
+.heart-view {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: popIn 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+
+.heart-stage-card {
+    --heart-bg-top: #16040a;
+    --heart-bg-mid: #2a0612;
+    --heart-bg-bottom: #090205;
+    --heart-accent-1: #ff3b6b;
+    --heart-accent-2: #ff7597;
+    --heart-accent-3: #ffd1dc;
+    --heart-glow: rgba(255, 59, 107, 0.78);
+    --heart-guide: rgba(255, 92, 130, 0.22);
+    --heart-font-display: "Aref Ruqaa", "Great Vibes", serif;
+
+    position: relative;
+    width: min(560px, 94vw);
+    height: min(460px, 64dvh);
+    display: grid;
+    place-items: center;
+    border-radius: 26px;
+    background: radial-gradient(circle at 50% 45%, var(--heart-bg-mid) 0%, var(--heart-bg-top) 58%, var(--heart-bg-bottom) 100%);
+    border: 1.5px solid rgba(255, 220, 236, 0.72);
+    box-shadow:
+        0 20px 48px rgba(35, 8, 28, 0.62),
+        0 0 36px rgba(255, 95, 155, 0.3),
+        inset 0 1px 2px rgba(255, 255, 255, 0.32);
+    overflow: hidden;
+    user-select: none;
+    transition: background 0.6s ease;
+}
+
+/* سمات ألوان القلب */
+.heart-stage-card.theme-red {
+    --heart-bg-top: #16040a;
+    --heart-bg-mid: #2a0612;
+    --heart-bg-bottom: #090205;
+    --heart-accent-1: #ff3b6b;
+    --heart-accent-2: #ff7597;
+    --heart-accent-3: #ffd1dc;
+    --heart-glow: rgba(255, 59, 107, 0.78);
+    --heart-guide: rgba(255, 92, 130, 0.22);
+}
+
+.heart-stage-card.theme-pink {
+    --heart-bg-top: #1b091c;
+    --heart-bg-mid: #311033;
+    --heart-bg-bottom: #0d0410;
+    --heart-accent-1: #ff7ae5;
+    --heart-accent-2: #ffb3f0;
+    --heart-accent-3: #ffe3fa;
+    --heart-glow: rgba(255, 122, 229, 0.75);
+    --heart-guide: rgba(255, 158, 236, 0.22);
+}
+
+.heart-stage-card.theme-gold {
+    --heart-bg-top: #140f06;
+    --heart-bg-mid: #271c0a;
+    --heart-bg-bottom: #090703;
+    --heart-accent-1: #f5c156;
+    --heart-accent-2: #ffe099;
+    --heart-accent-3: #fff5d6;
+    --heart-glow: rgba(245, 193, 86, 0.72);
+    --heart-guide: rgba(245, 193, 86, 0.22);
+}
+
+.heart-stage-card.theme-rainbow {
+    --heart-bg-top: #0d0a1c;
+    --heart-bg-mid: #1a1130;
+    --heart-bg-bottom: #070611;
+    --heart-accent-1: #ff85c0;
+    --heart-accent-2: #8ce9ff;
+    --heart-accent-3: #ffe8a3;
+    --heart-glow: rgba(186, 152, 255, 0.75);
+    --heart-guide: rgba(205, 180, 255, 0.22);
+}
+
+/* أنماط خطوط القلب */
+.heart-stage-card.font-ruqaa {
+    --heart-font-display: "Aref Ruqaa", "Great Vibes", serif;
+}
+
+.heart-stage-card.font-amiri {
+    --heart-font-display: "Amiri", "Cormorant Garamond", serif;
+}
+
+.heart-stage-card.font-modern {
+    --heart-font-display: "Marhey", "Tajawal", sans-serif;
+}
+
+#sparkleCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.heart-guides {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.heart-guide-path {
+    fill: none;
+    stroke: var(--heart-guide);
+    stroke-width: 1.3;
+    stroke-dasharray: 5 7;
+    transition: stroke 0.5s ease;
+}
+
+.words-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.love-word {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    pointer-events: auto;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: var(--heart-font-display);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--word-color, var(--heart-accent-2));
+    text-shadow:
+        0 0 8px var(--heart-glow),
+        0 0 18px rgba(0, 0, 0, 0.5);
+    transition:
+        color 0.3s ease,
+        text-shadow 0.3s ease,
+        filter 0.25s ease;
+    will-change: transform;
+}
+
+.love-word[data-layer="0"] {
+    font-size: clamp(0.84rem, 2.2vw, 1.15rem);
+    opacity: 0.98;
+}
+
+.love-word[data-layer="1"] {
+    font-size: clamp(0.74rem, 1.8vw, 0.96rem);
+    opacity: 0.86;
+}
+
+.love-word[data-layer="2"] {
+    font-size: clamp(0.64rem, 1.45vw, 0.8rem);
+    opacity: 0.74;
+}
+
+.love-word:hover,
+.love-word.is-active {
+    color: #ffffff !important;
+    z-index: 30;
+    opacity: 1 !important;
+    filter: brightness(1.25);
+    text-shadow:
+        0 0 10px #ffffff,
+        0 0 22px var(--heart-accent-1),
+        0 0 36px var(--heart-glow);
+}
+
+/* البطاقة الوسطية داخل القلب */
+.center-card {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0.75rem 1.15rem;
+    min-width: 135px;
+    max-width: 215px;
+    border-radius: 22px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, rgba(16, 6, 12, 0.38) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 0 32px rgba(0, 0, 0, 0.38), inset 0 0 20px rgba(255, 255, 255, 0.05);
+    pointer-events: none;
+    transition: transform 0.3s ease, border-color 0.4s ease;
+}
+
+.center-card.pop {
+    transform: scale(1.06);
+    border-color: var(--heart-accent-2);
+}
+
+.center-pulse {
+    font-size: 1.05rem;
+    color: var(--heart-accent-1);
+    text-shadow: 0 0 14px var(--heart-glow);
+    animation: heartbeat 1.7s ease-in-out infinite;
+    margin-bottom: 0.15rem;
+}
+
+.center-phrase {
+    margin: 0;
+    font-family: var(--heart-font-display);
+    font-size: clamp(1.1rem, 2.8vw, 1.65rem);
+    font-weight: 700;
+    line-height: 1.3;
+    color: #ffffff;
+    text-shadow: 0 0 16px var(--heart-glow);
+}
+
+.center-lang {
+    margin: 0.2rem 0 0;
+    font-family: 'Tajawal', 'Cairo', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--heart-accent-3);
+    letter-spacing: 0.02em;
+}
+
+.center-hint {
+    margin-top: 0.35rem;
+    font-family: 'Tajawal', 'Cairo', sans-serif;
+    font-size: 0.65rem;
+    color: rgba(255, 255, 255, 0.62);
+}
+
+@keyframes heartbeat {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    18% {
+        transform: scale(1.24);
+    }
+
+    34% {
+        transform: scale(0.98);
+    }
+
+    50% {
+        transform: scale(1.16);
+    }
+}
+
 .letterSign {
     color: #ffe6f0;
     font-size: 11.5px;
@@ -972,7 +1260,7 @@ body {
     z-index: 45;
 }
 
-/* --- أزرار التحكم ومؤشر الصوت المتوافق مع الهاتف والآيباد والكمبيوتر --- */
+/* --- أزرار التحكم ومؤشر الصوت وزر الإعدادات بجانبه --- */
 .actions {
     position: relative;
     z-index: 50;
@@ -985,22 +1273,32 @@ body {
     width: 100%;
 }
 
-.closeBtn {
+.closeBtn,
+.backLetterBtn {
     padding: 9px 18px;
     min-height: 40px;
     border-radius: 50px;
     border: 1.5px solid rgba(255, 235, 245, 0.75);
-    background: linear-gradient(135deg, rgba(255, 95, 150, 0.92), rgba(255, 145, 185, 0.92));
     color: #ffffff;
     font-size: 13.5px;
     font-weight: 700;
     font-family: 'Cairo', sans-serif;
     cursor: pointer;
-    box-shadow: 0 6px 18px rgba(255, 95, 150, 0.45);
     transition: transform 0.2s ease, filter 0.2s ease;
 }
 
-.closeBtn:hover {
+.closeBtn {
+    background: linear-gradient(135deg, rgba(255, 95, 150, 0.92), rgba(255, 145, 185, 0.92));
+    box-shadow: 0 6px 18px rgba(255, 95, 150, 0.45);
+}
+
+.backLetterBtn {
+    background: linear-gradient(135deg, rgba(196, 113, 237, 0.9), rgba(246, 79, 89, 0.88));
+    box-shadow: 0 6px 18px rgba(196, 113, 237, 0.42);
+}
+
+.closeBtn:hover,
+.backLetterBtn:hover {
     transform: translateY(-1px);
     filter: brightness(1.06);
 }
@@ -1018,6 +1316,296 @@ body {
     border-radius: 50px;
     box-shadow: 0 6px 20px rgba(45, 12, 35, 0.35);
     touch-action: none;
+}
+
+/* زر الإعدادات بجانب الصوت */
+.settingsBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 14px;
+    min-height: 40px;
+    border-radius: 50px;
+    border: 1.5px solid rgba(255, 235, 245, 0.7);
+    background: rgba(255, 235, 245, 0.26);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #fff6fa;
+    font-family: 'Cairo', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(45, 12, 35, 0.35);
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.settingsBtn:hover {
+    transform: translateY(-1px);
+    background: rgba(255, 220, 238, 0.36);
+}
+
+.settingsBtn.active {
+    background: linear-gradient(135deg, rgba(255, 117, 160, 0.88), rgba(255, 195, 102, 0.85));
+    border-color: #ffe8a3;
+}
+
+.settings-gear {
+    display: inline-block;
+    font-size: 16px;
+    transition: transform 0.35s ease;
+}
+
+.settingsBtn.active .settings-gear {
+    transform: rotate(90deg);
+}
+
+/* لوحة الإعدادات المنبثقة (مغلقة افتراضياً) */
+.settings-panel {
+    position: fixed;
+    left: 50%;
+    bottom: max(76px, calc(env(safe-area-inset-bottom) + 68px));
+    transform: translateX(-50%);
+    z-index: 90;
+    width: min(340px, 92vw);
+    max-height: 64dvh;
+    overflow-y: auto;
+    padding: 16px 16px 14px;
+    border-radius: 22px;
+    background: linear-gradient(160deg, rgba(48, 16, 44, 0.94), rgba(78, 24, 58, 0.92));
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1.5px solid rgba(255, 225, 240, 0.65);
+    box-shadow:
+        0 20px 48px rgba(18, 4, 20, 0.68),
+        0 0 26px rgba(255, 110, 165, 0.28);
+    color: #fff5fa;
+    animation: settingsSlideUp 0.26s cubic-bezier(0.2, 0.9, 0.3, 1.05);
+}
+
+@keyframes settingsSlideUp {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 14px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
+    }
+}
+
+.settings-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px dashed rgba(255, 210, 230, 0.4);
+}
+
+.settings-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.settings-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #ffeef6;
+}
+
+.btn-play {
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: linear-gradient(135deg, #ff758c, #ffd166);
+    color: #210712;
+    font-family: 'Cairo', sans-serif;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: filter 0.2s ease, transform 0.15s ease;
+}
+
+.btn-play:hover {
+    filter: brightness(1.08);
+    transform: scale(1.03);
+}
+
+.settings-close-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 225, 240, 0.5);
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.settings-close-btn:hover {
+    background: rgba(255, 110, 155, 0.5);
+    transform: scale(1.06);
+}
+
+.setting-row {
+    margin-bottom: 12px;
+}
+
+.setting-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 5px;
+}
+
+.setting-label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #ffe9f3;
+    margin-bottom: 5px;
+}
+
+.setting-label-row .setting-label,
+.setting-toggle-row .setting-label {
+    margin-bottom: 0;
+}
+
+.setting-val {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #ffd166;
+    font-variant-numeric: tabular-nums;
+}
+
+.chip-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+}
+
+.chip {
+    padding: 6px 8px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    font-family: 'Cairo', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.chip:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.chip.active {
+    background: rgba(255, 145, 185, 0.34);
+    border-color: #ffd166;
+    box-shadow: 0 0 12px rgba(255, 145, 185, 0.25);
+    font-weight: 800;
+}
+
+.setting-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.24);
+    outline: none;
+    cursor: pointer;
+}
+
+.setting-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #ffffff 0%, #ffe082 55%, #ff75a0 100%);
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 8px rgba(255, 117, 160, 0.9);
+}
+
+.setting-slider::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #ffffff 0%, #ffe082 55%, #ff75a0 100%);
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 8px rgba(255, 117, 160, 0.9);
+}
+
+.setting-toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 4px;
+}
+
+.setting-switch {
+    -webkit-appearance: none;
+    appearance: none;
+    position: relative;
+    width: 42px;
+    height: 23px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.25);
+    border: 1px solid rgba(255, 230, 240, 0.5);
+    cursor: pointer;
+    transition: background 0.22s ease;
+    flex-shrink: 0;
+}
+
+.setting-switch::before {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    transition: transform 0.22s ease;
+}
+
+.setting-switch:checked {
+    background: linear-gradient(135deg, #ff758c, #ffd166);
+}
+
+.setting-switch:checked::before {
+    transform: translateX(19px);
+}
+
+.reset-settings-btn {
+    width: 100%;
+    margin-top: 6px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 225, 240, 0.55);
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff6fa;
+    font-family: 'Cairo', sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.reset-settings-btn:hover {
+    background: rgba(255, 140, 180, 0.35);
 }
 
 .muteBtn {
@@ -1083,7 +1671,7 @@ body {
     }
 }
 
-/* شريط مستوى الصوت المخصص للمس والماوس */
+/* شريط مستوى الصوت */
 .volumeSlider {
     -webkit-appearance: none;
     appearance: none;
@@ -1166,7 +1754,20 @@ body {
     display: none !important;
 }
 
-/* --- استجابة الآيباد والتابلت (iPad Portrait & Landscape) --- */
+/* --- استجابة الشاشات الصغيرة --- */
+@media (max-width: 520px) {
+    .center-card {
+        padding: 0.55rem 0.85rem;
+        min-width: 110px;
+        max-width: 165px;
+    }
+
+    .center-hint {
+        display: none;
+    }
+}
+
+/* --- استجابة الآيباد والتابلت --- */
 @media (min-width: 768px) {
     .card {
         max-width: 510px;
@@ -1190,6 +1791,11 @@ body {
         width: min(430px, 68vw);
         max-height: 60dvh;
         padding: 24px 22px 18px;
+    }
+
+    .heart-stage-card {
+        width: min(640px, 84vw);
+        height: min(510px, 64dvh);
     }
 
     .volumeSlider {
@@ -1223,12 +1829,17 @@ body {
         padding: 28px 26px 20px;
     }
 
+    .heart-stage-card {
+        width: 680px;
+        height: 530px;
+    }
+
     .volumeSlider {
         width: 125px;
     }
 }
 
-/* --- الوضع الأفقي للشاشات القصيرة (هاتف / آيباد بالعرض) --- */
+/* --- الوضع الأفقي للشاشات القصيرة --- */
 @media (max-height: 620px) {
     .top-header {
         margin-bottom: 6px;
@@ -1267,6 +1878,10 @@ body {
     .letter {
         max-height: 52dvh;
         padding: 14px 14px 10px;
+    }
+
+    .heart-stage-card {
+        height: 58dvh;
     }
 
     .actions {
