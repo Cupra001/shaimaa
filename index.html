@@ -3,8 +3,8 @@
 
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>🌸شيماء✨</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+    <title>🌸 شيماء ✨</title>
     <link rel="icon" type="image/png" href="icon.png" />
     <link rel="stylesheet" href="style.css" />
 </head>
@@ -15,27 +15,37 @@
     <div class="bloom-glow" aria-hidden="true"></div>
     <div class="particles" id="particles" aria-hidden="true"></div>
 
-    <h2 class="title">إشراقة ورد وأمل 🌸✨</h2>
+    <header class="top-header">
+        <span class="badge-pill">✨ مساحة خاصة جداً ✨</span>
+        <h2 class="title">إشراقة ورد وأمل 🌸✨</h2>
+    </header>
 
     <main class="stage">
         <div class="card" id="gate">
+            <div class="card-shine" aria-hidden="true"></div>
             <div class="butterfly" aria-hidden="true">🦋</div>
             <p class="intro">رسالة حب وأمل من قلب ضياء إلى:</p>
+
             <div class="name-container">
                 <div id="scatterSparkleContainer" class="scatter-sparkle-box" aria-hidden="true"></div>
                 <h1 class="name">شـيـمـاء 💖</h1>
             </div>
+
             <p class="subtitle">كل مسافة تقصر بالأمل، وكل تعب يزهر غداً أجمل بيننا..</p>
 
-            <div class="input-wrap">
+            <div class="input-wrap" id="inputWrap">
                 <input class="input" id="codeInput" type="password" inputmode="numeric" dir="ltr"
                     placeholder="أدخلي كلمة السر..." aria-label="كلمة السر" autocomplete="off" />
                 <button type="button" class="toggle-pass" id="togglePass" title="إظهار أو إخفاء كلمة السر"
                     aria-label="إظهار أو إخفاء كلمة السر">👁️</button>
             </div>
 
-            <button type="button" class="button" id="unlockBtn">افتحي الرسالة المزهرة 💐</button>
+            <button type="button" class="button" id="unlockBtn">
+                <span>افتحي الرسالة المزهرة 💐</span>
+            </button>
+
             <p class="error" id="error" role="alert" aria-live="polite"></p>
+            <p class="hint" id="hint" hidden>💡 تلميح: رقم مميز يجمعنا دائماً 💖</p>
         </div>
     </main>
 
@@ -54,8 +64,21 @@
                     <div class="letterSeal" aria-hidden="true">🌹</div>
                     <p class="letterTo pink-glow">إلى الغالية شـيـمـاء 💖</p>
                     <div class="hearts" aria-hidden="true">🌹✨💖</div>
+
                     <p class="loveArabic pink-glow">✿ بحـبـك ✿</p>
                     <p class="loveQuote pink-glow" dir="ltr">I love you</p>
+
+                    <!-- رسالة تكتب تلقائياً بتأثير الآلة الكاتبة -->
+                    <div class="poetic-box">
+                        <p class="typewriter-text" id="typewriterText"></p>
+                    </div>
+
+                    <!-- قسم الهمسات المتجددة -->
+                    <div class="whisper-box">
+                        <p class="whisper-text" id="whisperText">أنتِ أجمل صدفة وأغلى نعمة في حياتي ✨</p>
+                        <button type="button" class="whisper-btn" id="whisperBtn">همسة جديدة لقلبك 💌</button>
+                    </div>
+
                     <p class="letterSign pink-glow">دائماً وأبداً، من:</p>
                     <p class="letterFrom pink-glow">ضياء 🌟</p>
 
@@ -82,11 +105,15 @@
             </div>
 
             <div class="actions">
-                <div class="audio-control-wrap">
+                <div class="audio-control-wrap" id="audioControlWrap">
                     <button type="button" class="muteBtn" id="muteBtn" title="كتم / تشغيل"
                         aria-label="كتم أو تشغيل الصوت">🔊</button>
-                    <input type="range" id="volumeSlider" class="volumeSlider" min="0" max="1" step="0.05" value="0.85"
-                        title="مستوى الصوت" aria-label="مستوى الصوت">
+                    <div class="equalizer" id="equalizer" aria-hidden="true">
+                        <span></span><span></span><span></span><span></span>
+                    </div>
+                    <input type="range" id="volumeSlider" class="volumeSlider" dir="ltr" min="0" max="1" step="0.01"
+                        value="0.85" title="مستوى الصوت" aria-label="مستوى الصوت" />
+                    <span class="volume-value" id="volumeValue" dir="ltr">85%</span>
                 </div>
                 <button type="button" class="closeBtn" id="closeBtn">إغلاق الرسالة 🌸</button>
             </div>
@@ -96,7 +123,7 @@
         <div class="hearts-rain" id="heartsRain" aria-hidden="true"></div>
     </div>
 
-    <audio id="song" src="song.mp3" loop preload="auto"></audio>
+    <audio id="song" src="song.mp3" loop preload="auto" playsinline webkit-playsinline></audio>
     <script src="script.js"></script>
 </body>
 

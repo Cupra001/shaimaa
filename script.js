@@ -1,31 +1,126 @@
 const SECRET = '612195';
 
+const POETIC_MESSAGE =
+    'يا شيماء، وجودك في حياتي هو الضوء الذي يهوّن كل صعب، وضحكتك هي أجمل ما أتمناه كل يوم. سأبقى دائماً بجانبك، أحبك اليوم وغداً وكل العمر 💖';
+
+const WHISPERS = [
+    'أنتِ أجمل صدفة وأغلى نعمة في حياتي ✨',
+    'كل تفاصيلك الصغيرة تسعد قلبي دون أن تشعري 🌸',
+    'في كل دعوة أرفعها للسماء، اسمكِ دائماً في أولها 🤲💖',
+    'المسافات لا تغير شيئاً ما دمتِ تسكنين قلبي 🦋',
+    'وجودك يجعل أبسط أيامي مليئة بالأمل والفرح 🌹',
+    'أعدك أن أبقى سندك وفرحتك مهما مرت الأيام 🌟'
+];
+
 const gate = document.getElementById('gate');
+const inputWrap = document.getElementById('inputWrap');
 const overlay = document.getElementById('overlay');
 const input = document.getElementById('codeInput');
 const togglePassBtn = document.getElementById('togglePass');
 const unlockBtn = document.getElementById('unlockBtn');
 const closeBtn = document.getElementById('closeBtn');
 const muteBtn = document.getElementById('muteBtn');
+const equalizer = document.getElementById('equalizer');
 const volumeSlider = document.getElementById('volumeSlider');
+const volumeValue = document.getElementById('volumeValue');
+const audioControlWrap = document.getElementById('audioControlWrap');
 const errorEl = document.getElementById('error');
+const hintEl = document.getElementById('hint');
 const song = document.getElementById('song');
 const heartsRain = document.getElementById('heartsRain');
 const rosesField = document.getElementById('rosesField');
 const particlesContainer = document.getElementById('particles');
 const scatterContainer = document.getElementById('scatterSparkleContainer');
+const typewriterEl = document.getElementById('typewriterText');
+const whisperTextEl = document.getElementById('whisperText');
+const whisperBtn = document.getElementById('whisperBtn');
 
 const isSmallScreen = () => window.matchMedia('(max-width: 767px)').matches;
 const isCoarsePointer = () => window.matchMedia('(pointer: coarse)').matches;
+const isAppleMobile = () =>
+    /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
 let rainTimer = null;
 let scatterTimer = null;
 let resizeTimeout = null;
+let typeTimer = null;
+let wrongAttempts = 0;
+let whisperIndex = 0;
+let lastSavedVolume = 0.85;
+
+/* --- معالج الصوت المخصص لدعم الآيفون والآيباد والكمبيوتر --- */
+let audioCtx = null;
+let gainNode = null;
+let sourceNode = null;
+
+function initAppleAudioGain() {
+    if (!song || !isAppleMobile() || gainNode) return;
+    try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        audioCtx = new AudioCtx();
+        sourceNode = audioCtx.createMediaElementSource(song);
+        gainNode = audioCtx.createGain();
+        gainNode.gain.value = song.muted ? 0 : lastSavedVolume;
+        sourceNode.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+    } catch (_) {
+        gainNode = null;
+    }
+}
+
+function applyVolume(rawVal) {
+    const val = Math.max(0, Math.min(1, Number.isFinite(rawVal) ? rawVal : 0.85));
+    const percent = Math.round(val * 100);
+
+    if (val > 0) {
+        lastSavedVolume = val;
+    }
+
+    if (volumeSlider) {
+        volumeSlider.value = String(val);
+        volumeSlider.style.setProperty('--vol-percent', `${percent}%`);
+    }
+
+    if (volumeValue) {
+        volumeValue.textContent = `${percent}%`;
+    }
+
+    if (song) {
+        try {
+            song.volume = val;
+        } catch (_) {
+            // في بعض متصفحات iOS تكون الخاصية للقراءة فقط
+        }
+
+        if (isAppleMobile()) {
+            initAppleAudioGain();
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(() => { });
+            }
+            if (gainNode && audioCtx) {
+                gainNode.gain.setTargetAtTime(val, audioCtx.currentTime, 0.015);
+            }
+        }
+
+        if (val === 0) {
+            song.muted = true;
+            if (muteBtn) muteBtn.textContent = '🔇';
+        } else {
+            song.muted = false;
+            if (muteBtn) muteBtn.textContent = '🔊';
+        }
+    }
+
+    updateEqualizer();
+}
 
 function randomBetween(min, max) {
     return min + Math.random() * (max - min);
 }
 
+/* --- الورود الطائرة في الخلفية --- */
 function initFloatingRoses() {
     if (!rosesField) return;
     rosesField.innerHTML = '';
@@ -62,6 +157,21 @@ function initFloatingRoses() {
 
 initFloatingRoses();
 
+/* --- تأثير الميل ثلاثي الأبعاد للبطاقة على الكمبيوتر والآيباد بلوحة مفاتيح --- */
+if (gate && !isCoarsePointer()) {
+    gate.addEventListener('mousemove', (e) => {
+        const rect = gate.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        gate.style.transform = `rotateY(${(x * 10).toFixed(2)}deg) rotateX(${(-y * 10).toFixed(2)}deg)`;
+    });
+
+    gate.addEventListener('mouseleave', () => {
+        gate.style.transform = 'rotateY(0deg) rotateX(0deg)';
+    });
+}
+
+/* --- انفجار الورود عند الفتح --- */
 function spawnJoyBurst(originX, originY, count = 22) {
     const mobile = isSmallScreen();
     const actualCount = mobile ? Math.min(count, 14) : count;
@@ -95,11 +205,55 @@ function spawnJoyBurst(originX, originY, count = 22) {
     }
 }
 
+/* --- تطاير قلوب صغيرة عند النقر أو اللمس --- */
+function spawnClickHearts(x, y, count = 6) {
+    const symbols = ['💖', '✨', '🌸', '💕'];
+    for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'click-heart';
+        el.textContent = symbols[i % symbols.length];
+        el.style.left = `${x - 9}px`;
+        el.style.top = `${y - 9}px`;
+        el.style.setProperty('--cx', `${randomBetween(-65, 65).toFixed(1)}px`);
+        el.style.setProperty('--cy', `${randomBetween(-85, -20).toFixed(1)}px`);
+        el.style.setProperty('--crot', `${randomBetween(-45, 45).toFixed(0)}deg`);
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 980);
+    }
+}
+
+/* --- تأثير الآلة الكاتبة للرسالة --- */
+function startTypewriter() {
+    if (!typewriterEl) return;
+    clearInterval(typeTimer);
+    typewriterEl.textContent = '';
+    let i = 0;
+    typeTimer = setInterval(() => {
+        if (i < POETIC_MESSAGE.length) {
+            typewriterEl.textContent += POETIC_MESSAGE.charAt(i);
+            i++;
+        } else {
+            clearInterval(typeTimer);
+        }
+    }, 38);
+}
+
+/* --- تحديث مؤشر نبض الموسيقى --- */
+function updateEqualizer() {
+    if (!equalizer || !song) return;
+    const currentVol = volumeSlider ? parseFloat(volumeSlider.value) : 0.85;
+    const isPlaying = !song.paused && !song.muted && currentVol > 0;
+    equalizer.classList.toggle('playing', isPlaying);
+}
+
+/* --- التحقق من كلمة السر --- */
 function tryUnlock() {
     if (!input || !errorEl || !gate || !overlay) return;
 
     if (input.value.trim() === SECRET) {
         errorEl.textContent = '';
+        wrongAttempts = 0;
+        if (hintEl) hintEl.hidden = true;
 
         if (unlockBtn) {
             const rect = unlockBtn.getBoundingClientRect();
@@ -111,23 +265,55 @@ function tryUnlock() {
         gate.hidden = true;
         overlay.hidden = false;
         startHeartsRain();
+        startTypewriter();
 
         if (song) {
+            const initialVol = volumeSlider ? parseFloat(volumeSlider.value) : 0.85;
+            applyVolume(initialVol);
             song.currentTime = 0;
-            song.volume = volumeSlider ? parseFloat(volumeSlider.value) : 0.85;
             const playPromise = song.play();
-            if (playPromise && typeof playPromise.catch === 'function') {
-                playPromise.catch(() => { });
+            if (playPromise && typeof playPromise.then === 'function') {
+                playPromise.then(updateEqualizer).catch(() => updateEqualizer());
             }
         }
     } else {
+        wrongAttempts++;
         errorEl.textContent = 'كلمة السر غير صحيحة 🌸 حاولي مرة أخرى بحب';
-        errorEl.classList.remove('shake');
-        void errorEl.offsetWidth;
-        errorEl.classList.add('shake');
+        if (wrongAttempts >= 2 && hintEl) {
+            hintEl.hidden = false;
+        }
+
+        const targetShake = inputWrap || errorEl;
+        targetShake.classList.remove('shake');
+        void targetShake.offsetWidth;
+        targetShake.classList.add('shake');
+
         input.value = '';
         input.focus();
     }
+}
+
+/* --- زر الهمسات المتجددة --- */
+if (whisperBtn && whisperTextEl) {
+    whisperBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        whisperTextEl.classList.add('fade-out');
+        spawnClickHearts(e.clientX, e.clientY, 7);
+
+        setTimeout(() => {
+            whisperIndex = (whisperIndex + 1) % WHISPERS.length;
+            whisperTextEl.textContent = WHISPERS[whisperIndex];
+            whisperTextEl.classList.remove('fade-out');
+        }, 220);
+    });
+}
+
+/* --- النقر في أي مكان داخل شاشة الرسالة لتطاير القلوب --- */
+if (overlay) {
+    overlay.addEventListener('click', (e) => {
+        if (e.target.closest('button, a, input, .audio-control-wrap')) return;
+        spawnClickHearts(e.clientX, e.clientY, 5);
+    });
 }
 
 if (togglePassBtn && input) {
@@ -157,32 +343,61 @@ if (closeBtn) {
             input.type = 'password';
         }
         if (togglePassBtn) togglePassBtn.textContent = '👁️';
-        if (song) song.pause();
+        if (song) {
+            song.pause();
+            updateEqualizer();
+        }
+        clearInterval(typeTimer);
         stopHeartsRain();
     });
 }
 
-if (muteBtn && song) {
-    muteBtn.addEventListener('click', () => {
-        song.muted = !song.muted;
-        muteBtn.textContent = song.muted ? '🔇' : '🔊';
+/* --- منع تداخل لمس شريط الصوت مع التمرير أو القلوب على الهاتف والآيباد --- */
+if (audioControlWrap) {
+    ['pointerdown', 'touchstart', 'touchmove'].forEach((evt) => {
+        audioControlWrap.addEventListener(evt, (e) => {
+            e.stopPropagation();
+        }, { passive: true });
     });
 }
 
-if (volumeSlider && song) {
-    volumeSlider.addEventListener('input', (e) => {
-        const val = parseFloat(e.target.value);
-        song.volume = val;
-        if (val === 0) {
-            song.muted = true;
-            if (muteBtn) muteBtn.textContent = '🔇';
+if (muteBtn && song) {
+    muteBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const currentVal = volumeSlider ? parseFloat(volumeSlider.value) : 0.85;
+
+        if (song.muted || currentVal === 0) {
+            const restoreVol = lastSavedVolume > 0 ? lastSavedVolume : 0.75;
+            applyVolume(restoreVol);
         } else {
-            song.muted = false;
-            if (muteBtn) muteBtn.textContent = '🔊';
+            song.muted = true;
+            muteBtn.textContent = '🔇';
+            if (volumeSlider) {
+                volumeSlider.value = '0';
+                volumeSlider.style.setProperty('--vol-percent', '0%');
+            }
+            if (volumeValue) {
+                volumeValue.textContent = '0%';
+            }
+            if (gainNode && audioCtx) {
+                gainNode.gain.setTargetAtTime(0, audioCtx.currentTime, 0.015);
+            }
+            updateEqualizer();
         }
     });
 }
 
+if (volumeSlider && song) {
+    const handleSliderChange = (e) => {
+        e.stopPropagation();
+        applyVolume(parseFloat(e.target.value));
+    };
+
+    volumeSlider.addEventListener('input', handleSliderChange);
+    volumeSlider.addEventListener('change', handleSliderChange);
+}
+
+/* --- شرر لامع حول اسم شيماء --- */
 if (scatterContainer) {
     scatterTimer = setInterval(() => {
         if (!gate || gate.hidden) return;
@@ -218,11 +433,13 @@ if (scatterContainer) {
     }, isSmallScreen() ? 150 : 95);
 }
 
+/* --- شرر يتبع مؤشر الماوس أو لمس الشاشة على الهاتف والآيباد --- */
 let lastMoveTime = 0;
 window.addEventListener('pointermove', (e) => {
-    if (isCoarsePointer()) return;
+    if (e.target && e.target.closest && e.target.closest('.audio-control-wrap')) return;
     const now = performance.now();
-    if (now - lastMoveTime < 55) return;
+    const minInterval = e.pointerType === 'touch' ? 95 : 55;
+    if (now - lastMoveTime < minInterval) return;
     lastMoveTime = now;
     createSparkleParticle(e.clientX, e.clientY);
 }, { passive: true });
@@ -248,6 +465,7 @@ function createSparkleParticle(x, y) {
     setTimeout(() => spark.remove(), parseFloat(duration) * 1000 + 60);
 }
 
+/* --- تساقط الورد فوق الرسالة --- */
 function startHeartsRain() {
     stopHeartsRain();
     if (!heartsRain) return;
@@ -283,6 +501,7 @@ function stopHeartsRain() {
     if (heartsRain) heartsRain.innerHTML = '';
 }
 
+/* --- جزيئات الخلفية --- */
 if (particlesContainer) {
     const SPARKLES = ['✨', '💖', '🦋'];
     const totalParticles = isSmallScreen() ? 8 : 14;
