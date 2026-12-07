@@ -51,6 +51,10 @@
                 <span>🕌 مسابقة الأسئلة الدينية (100 سؤال) 🎮</span>
             </button>
 
+            <button type="button" class="gate-verse-btn" id="openVerseFromGateBtn">
+                <span>📖 لعبة إكمال الآيات (200 آية) ✨</span>
+            </button>
+
             <p class="error" id="error" role="alert" aria-live="polite"></p>
             <p class="hint" id="hint" hidden>💡 تلميح: رقم مميز يجمعنا دائماً 💖</p>
         </div>
@@ -94,6 +98,9 @@
                         </button>
                         <button type="button" class="open-game-btn" id="openGameFromLetterBtn">
                             <span>مسابقة الأسئلة الدينية 🕌🎮</span>
+                        </button>
+                        <button type="button" class="open-verse-btn" id="openVerseFromLetterBtn">
+                            <span>لعبة إكمال الآيات (200 آية) 📖✨</span>
                         </button>
                     </div>
 
@@ -141,7 +148,6 @@
             <!-- عرض لعبة المسابقة الإسلامية (100 سؤال) -->
             <div class="game-view" id="gameView" hidden>
                 <div class="quiz-stage-card" id="quizStageCard">
-                    <!-- شريط الحالة العلوي للعبة -->
                     <div class="quiz-top-bar">
                         <div class="quiz-stats">
                             <span class="quiz-badge q-count" id="quizCounter">السؤال 1 / 100</span>
@@ -150,7 +156,6 @@
                                 0</span>
                         </div>
 
-                        <!-- مؤقت 20 ثانية دائري -->
                         <div class="quiz-timer-wrap" id="quizTimerWrap" aria-label="الوقت المتبقي">
                             <svg class="timer-ring" viewBox="0 0 48 48">
                                 <circle class="timer-ring-bg" cx="24" cy="24" r="20"></circle>
@@ -161,25 +166,19 @@
                         </div>
                     </div>
 
-                    <!-- شريط التقدم العام من 100 -->
                     <div class="quiz-progress-track" aria-hidden="true">
                         <div class="quiz-progress-fill" id="quizProgressFill" style="width: 1%;"></div>
                     </div>
 
-                    <!-- إشعار التلميح أو تجديد المساعدات عند السؤال 50 -->
                     <div class="quiz-banner" id="quizBanner" hidden aria-live="polite"></div>
 
-                    <!-- بطاقة السؤال والخيارات -->
                     <div class="quiz-play-area" id="quizPlayArea">
                         <div class="quiz-question-box">
                             <p class="quiz-question-text" id="quizQuestionText">جاري تحميل السؤال...</p>
                         </div>
 
-                        <div class="quiz-options-grid" id="quizOptionsGrid">
-                            <!-- تُولّد الأزرار الأربعة برمجياً -->
-                        </div>
+                        <div class="quiz-options-grid" id="quizOptionsGrid"></div>
 
-                        <!-- وسائل المساعدة -->
                         <div class="lifelines-section">
                             <div class="lifelines-header">
                                 <span class="lifelines-title">وسائل المساعدة (تُجدَّد عند السؤال 50 ✨)</span>
@@ -208,7 +207,6 @@
                         </div>
                     </div>
 
-                    <!-- شاشة النتيجة النهائية -->
                     <div class="quiz-result-area" id="quizResultArea" hidden>
                         <div class="result-trophy">🏆✨</div>
                         <h3 class="result-title" id="resultTitle">ما شاء الله! أتممتِ المسابقة</h3>
@@ -230,6 +228,81 @@
                         </div>
 
                         <button type="button" class="restart-quiz-btn" id="restartQuizBtn">
+                            <span>ابدئي من جديد بترتيب عشوائي 🔄</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- عرض لعبة إكمال الآيات (200 آية) -->
+            <div class="verse-view" id="verseView" hidden>
+                <div class="verse-stage-card" id="verseStageCard">
+                    <div class="quiz-top-bar">
+                        <div class="quiz-stats">
+                            <span class="quiz-badge q-count" id="verseCounter">الآية 1 / 200</span>
+                            <span class="quiz-badge q-score" id="verseScore">النقاط: 0 ⭐</span>
+                            <span class="quiz-badge q-streak" id="verseStreak" title="سلسلة الإجابات المتتالية">🔥
+                                0</span>
+                        </div>
+
+                        <div class="quiz-timer-wrap" id="verseTimerWrap" aria-label="الوقت المتبقي">
+                            <svg class="timer-ring" viewBox="0 0 48 48">
+                                <circle class="timer-ring-bg" cx="24" cy="24" r="20"></circle>
+                                <circle class="timer-ring-progress" id="verseTimerRingProgress" cx="24" cy="24" r="20">
+                                </circle>
+                            </svg>
+                            <span class="timer-text" id="verseTimerText">20</span>
+                        </div>
+                    </div>
+
+                    <div class="quiz-progress-track" aria-hidden="true">
+                        <div class="quiz-progress-fill" id="verseProgressFill" style="width: 0.5%;"></div>
+                    </div>
+
+                    <div class="verse-surah-row">
+                        <span class="verse-surah-badge" id="verseSurahBadge">📖 سورة الفاتحة</span>
+                        <span class="verse-penalty-note">خطأ أو انتهاء الوقت: -50 نقطة</span>
+                    </div>
+
+                    <div class="quiz-banner" id="verseBanner" hidden aria-live="polite"></div>
+
+                    <div class="verse-play-area" id="versePlayArea">
+                        <div class="verse-box">
+                            <p class="verse-glow-text" id="verseText" dir="rtl">جاري تحميل الآية...</p>
+                        </div>
+
+                        <div class="quiz-options-grid" id="verseOptionsGrid"></div>
+
+                        <div class="verse-tafsir-box" id="verseTafsirBox" hidden aria-live="polite">
+                            <div class="tafsir-header">
+                                <span class="tafsir-title">✨ تفسير الآية الكريمة</span>
+                                <span class="tafsir-countdown" id="verseTafsirCountdown">5 ث</span>
+                            </div>
+                            <p class="tafsir-body" id="verseTafsirText"></p>
+                        </div>
+                    </div>
+
+                    <div class="quiz-result-area" id="verseResultArea" hidden>
+                        <div class="result-trophy">📖✨</div>
+                        <h3 class="result-title" id="verseResultTitle">ما شاء الله! أتممتِ 200 آية</h3>
+                        <p class="result-subtitle" id="verseResultSubtitle">جعل الله القرآن ربيع قلبكِ ونور صدركِ 🌸</p>
+
+                        <div class="result-stats-grid">
+                            <div class="res-stat-box">
+                                <span class="res-stat-label">مجموع النقاط</span>
+                                <span class="res-stat-val" id="verseFinalScoreVal">0</span>
+                            </div>
+                            <div class="res-stat-box">
+                                <span class="res-stat-label">الآيات الصحيحة</span>
+                                <span class="res-stat-val" id="verseFinalCorrectVal">0 / 200</span>
+                            </div>
+                            <div class="res-stat-box">
+                                <span class="res-stat-label">أعلى نتيجة مسجلة</span>
+                                <span class="res-stat-val" id="verseHighScoreVal">0</span>
+                            </div>
+                        </div>
+
+                        <button type="button" class="restart-quiz-btn" id="restartVerseBtn">
                             <span>ابدئي من جديد بترتيب عشوائي 🔄</span>
                         </button>
                     </div>
@@ -271,7 +344,6 @@
                 </div>
             </div>
 
-            <!-- التحكم بالسرعة -->
             <div class="setting-row">
                 <div class="setting-label-row">
                     <label for="speedRange" class="setting-label">سرعة انسياب القلب</label>
@@ -281,7 +353,6 @@
                     value="1" />
             </div>
 
-            <!-- اختيار نمط الخط -->
             <div class="setting-row">
                 <span class="setting-label">نمط خط القلب</span>
                 <div class="chip-grid" data-control="font">
@@ -291,7 +362,6 @@
                 </div>
             </div>
 
-            <!-- اختيار لوحة الألوان -->
             <div class="setting-row">
                 <span class="setting-label">لوحة ألوان القلب</span>
                 <div class="chip-grid" data-control="theme">
@@ -302,7 +372,6 @@
                 </div>
             </div>
 
-            <!-- اتجاه الكلمات -->
             <div class="setting-row">
                 <span class="setting-label">اتجاه الكلمات</span>
                 <div class="chip-grid" data-control="orientation">
@@ -311,13 +380,11 @@
                 </div>
             </div>
 
-            <!-- تساقط الورد -->
             <div class="setting-row setting-toggle-row">
                 <label for="toggleRosesRain" class="setting-label">تساقط الورد</label>
                 <input type="checkbox" id="toggleRosesRain" class="setting-switch" checked />
             </div>
 
-            <!-- التأثيرات الضوئية الإضافية -->
             <div class="setting-row setting-toggle-row">
                 <label for="toggleAmbientEffects" class="setting-label">أضواء وشهب متلألئة ✨</label>
                 <input type="checkbox" id="toggleAmbientEffects" class="setting-switch" checked />
@@ -330,7 +397,9 @@
         <div class="hearts-rain" id="heartsRain" aria-hidden="true"></div>
     </div>
 
+    <!-- صوت الرسالة المستقر (song.mp3) وصوت الألعاب (song1.mp3) -->
     <audio id="song" src="song.mp3" loop preload="auto" playsinline webkit-playsinline></audio>
+    <audio id="gameSong" src="song1.mp3" loop preload="auto" playsinline webkit-playsinline></audio>
     <script src="script.js"></script>
 </body>
 

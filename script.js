@@ -160,6 +160,83 @@ const ISLAMIC_QUESTIONS = [
     { q: "ما هو أجر من قرأ حرفاً واحداً من كتاب الله كما أخبر النبي ﷺ؟", options: ["حسنة واحدة فقط", "حسنة والحسنة بعشر أمثالها", "حسنتان", "خمس حسنات"], answer: 1, hint: "قال ﷺ: (لا أقول ألم حرف، ولكن ألف حرف ولام حرف وميم حرف)." }
 ];
 
+/* ================= بيانات إكمال الآيات القرآنية مع التفسير الميسّر ================= */
+const QURAN_VERSES = [
+    { surah: "سورة الفاتحة", verse: "الْحَمْدُ لِلَّهِ رَبِّ ـــــــ", options: ["الْعَالَمِينَ", "السَّمَاوَاتِ", "الْعَرْشِ", "الْمَشْرِقَيْنِ"], answer: 0, tafsir: "الثناء الكامل على الله وحده؛ فهو المربي لجميع خلقه بنعمه الظاهرة والباطنة." },
+    { surah: "سورة الفاتحة", verse: "ـــــــ الرَّحِيمِ", options: ["الرَّحْمَنِ", "الْمَلِكِ", "الْحَكِيمِ", "الْعَلِيمِ"], answer: 0, tafsir: "ذو الرحمة الواسعة التي شملت كل شيء في الدنيا، والرحمة الخاصة بالمؤمنين في الآخرة." },
+    { surah: "سورة الفاتحة", verse: "مَالِكِ ـــــــ الدِّينِ", options: ["يَوْمِ", "عَالَمِ", "حِسَابِ", "دَارِ"], answer: 0, tafsir: "المتفرد بالملك والحكم يوم الجزاء والحساب، حيث لا ينفع إلا العمل الصالح." },
+    { surah: "سورة الفاتحة", verse: "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ ـــــــ", options: ["نَسْتَعِينُ", "نُطِيعُ", "نَرْجُو", "نَخْشَى"], answer: 0, tafsir: "نخصك وحدك بالعبادة فلا نشرك بك شيئاً، ونطلب عونك وحده في كل أمورنا." },
+    { surah: "سورة الفاتحة", verse: "اهْدِنَا الصِّرَاطَ ـــــــ", options: ["الْمُسْتَقِيمَ", "الْقَوِيمَ", "الْوَاضِحَ", "الْهَادِيَ"], answer: 0, tafsir: "أرشدنا وثبّتنا على الطريق الواضح المستقيم الذي لا اعوجاج فيه وهو دين الإسلام." },
+    { surah: "سورة البقرة", verse: "ذَلِكَ الْكِتَابُ لَا رَيْبَ ۛ فِيهِ ۛ هُدًى ـــــــ", options: ["لِلْمُتَّقِينَ", "لِلنَّاسِ", "لِلْمُؤْمِنِينَ", "لِلصَّابِرِينَ"], answer: 0, tafsir: "هذا القرآن لا شك في كونه من عند الله، وهو نور وهداية لمن يتقي الله ويخشاه." },
+    { surah: "سورة البقرة", verse: "وَبَشِّرِ الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ أَنَّ لَهُمْ جَنَّاتٍ تَجْرِي مِنْ تَحْتِهَا ـــــــ", options: ["الْأَنْهَارُ", "الْعُيُونُ", "الْجَدَاوِلُ", "الْيَنَابِيعُ"], answer: 0, tafsir: "بشارة عظيمة لأهل الإيمان والعمل الصالح بجنات النعيم التي تجري أنهارها تحت قصورها وأشجارها." },
+    { surah: "سورة البقرة", verse: "كَيْفَ تَكْفُرُونَ بِاللَّهِ وَكُنْتُمْ أَمْوَاتًا ـــــــ", options: ["فَأَحْيَاكُمْ", "فَخَلَقَكُمْ", "فَسَوَّاكُمْ", "فَرَزَقَكُمْ"], answer: 0, tafsir: "كيف تنكرون وجود الله وقد أخرجكم من العدم إلى الحياة، ثم يميتكم ثم يبعثكم للحساب؟" },
+    { surah: "سورة البقرة", verse: "وَعَلَّمَ ـــــــ الْأَسْمَاءَ كُلَّهَا", options: ["آدَمَ", "نُوحًا", "إِبْرَاهِيمَ", "مُوسَى"], answer: 0, tafsir: "منح الله آدم عليه السلام علم أسماء المخلوقات وحقائقها ليبين فضله وتكريمه." },
+    { surah: "سورة البقرة", verse: "وَاسْتَعِينُوا ـــــــ وَالصَّلَاةِ", options: ["بِالصَّبْرِ", "بِالذِّكْرِ", "بِالزَّكَاةِ", "بِالدُّعَاءِ"], answer: 0, tafsir: "اطلبوا العون من الله على نوائب الدنيا ومجاهدة النفس بالصبر وبإقامة الصلاة بخشوع." },
+    { surah: "سورة البقرة", verse: "يَا أَيُّهَا الَّذِينَ آمَنُوا ادْخُلُوا فِي ـــــــ كَافَّةً", options: ["السِّلْمِ", "الْإِيمَانِ", "الطَّاعَةِ", "الْهُدَى"], answer: 0, tafsir: "التزموا بشرائع الإسلام وأحكامه كاملة دون انتقاء أو تفريط." },
+    { surah: "سورة البقرة", verse: "كُتِبَ عَلَيْكُمُ الصِّيَامُ كَمَا كُتِبَ عَلَى الَّذِينَ مِنْ ـــــــ", options: ["قَبْلِكُمْ", "عَصْرِكُمْ", "أَرْضِكُمْ", "دِيَارِكُمْ"], answer: 0, tafsir: "فُرض عليكم الصيام كما فُرض على الأمم السابقة لتهذيب النفوس وتحقيق التقوى." },
+    { surah: "سورة البقرة", verse: "شَهْرُ ـــــــ الَّذِي أُنْزِلَ فِيهِ الْقُرْآنُ", options: ["رَمَضَانَ", "شَعْبَانَ", "رَجَبَ", "مُحَرَّمٍ"], answer: 0, tafsir: "خصّ الله شهر رمضان بإنزال القرآن فيه هداية للناس وبياناً للطريق الحق." },
+    { surah: "سورة البقرة", verse: "وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي ـــــــ", options: ["قَرِيبٌ", "سَمِيعٌ", "بَصِيرٌ", "مُجِيبٌ"], answer: 0, tafsir: "بيان قُرب الله تعالى من عباده وإجابته لدعاء الداعي إذا دعاه بصدق وإخلاص." },
+    { surah: "سورة البقرة", verse: "لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا ـــــــ", options: ["وُسْعَهَا", "طَاقَتَهَا", "حَقَّهَا", "قَدْرَهَا"], answer: 0, tafsir: "من رحمة الله وعدله أنه لا يكلّف عباده فوق طاقتهم وقدرتهم." },
+    { surah: "سورة البقرة", verse: "اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ ـــــــ", options: ["الْقَيُّومُ", "الْعَزِيزُ", "الْغَفَّارُ", "الْوَهَّابُ"], answer: 0, tafsir: "مطلع آية الكرسي؛ الدائم الحياة بذاته، القائم بتدبير شؤون الخلق جميعاً." },
+    { surah: "سورة آل عمران", verse: "وَلَا تَهِنُوا وَلَا تَحْزَنُوا وَأَنْتُمُ ـــــــ", options: ["الْأَعْلَوْنَ", "الْغَالِبُونَ", "الْمُنْتَصِرُونَ", "الصَّادِقُونَ"], answer: 0, tafsir: "تثبيت للمؤمنين؛ فلا تضعفوا ولا تحزنوا ما دمتم متمسكين بإيمانكم بالله." },
+    { surah: "سورة آل عمران", verse: "إِنَّ اللَّهَ يُحِبُّ ـــــــ", options: ["الْمُحْسِنِينَ", "الْعَامِلِينَ", "الْخَاشِعِينَ", "الْمُتَوَكِّلِينَ"], answer: 0, tafsir: "من أحسن في عبادته ومعاملته وأتقن عمله نال محبة الله ورضوانه." },
+    { surah: "سورة آل عمران", verse: "كُلُّ ـــــــ ذَائِقَةُ الْمَوْتِ", options: ["نَفْسٍ", "عَيْنٍ", "دَابَّةٍ", "أُمَّةٍ"], answer: 0, tafsir: "حقيقة حتمية تعم جميع الخلائق، ثم يُوفّى كل إنسان أجره يوم القيامة." },
+    { surah: "سورة آل عمران", verse: "وَاعْتَصِمُوا ـــــــ اللَّهِ جَمِيعًا وَلَا تَفَرَّقُوا", options: ["بِحَبْلِ", "بِدِينِ", "بِكِتَابِ", "بِنُورِ"], answer: 0, tafsir: "تمسكوا بدين الله وكتابه واحذروا التفرّق والاختلاف الذي يضعف الصف." },
+    { surah: "سورة النساء", verse: "إِنَّ اللَّهَ يَأْمُرُكُمْ أَنْ تُؤَدُّوا ـــــــ إِلَى أَهْلِهَا", options: ["الْأَمَانَاتِ", "الْحُقُوقَ", "الْعُهُودَ", "الْوَدَائِعَ"], answer: 0, tafsir: "وجوب رد الأمانات كاملة إلى مستحقيها في الحقوق والأموال والأسرار والعهود." },
+    { surah: "سورة النساء", verse: "وَاعْبُدُوا اللَّهَ وَلَا تُشْرِكُوا بِهِ ـــــــ", options: ["شَيْئًا", "أَحَدًا", "إِلَهًا", "نِدًّا"], answer: 0, tafsir: "أساس الدين هو إفراد الله وحده بالعبادة ونفي كل صور الشرك." },
+    { surah: "سورة المائدة", verse: "الْيَوْمَ أَكْمَلْتُ لَكُمْ دِينَكُمْ وَأَتْمَمْتُ عَلَيْكُمْ ـــــــ", options: ["نِعْمَتِي", "رَحْمَتِي", "فَضْلِي", "هَدَايَتِي"], answer: 0, tafsir: "نزلت في حجة الوداع لتعلن كمال شريعة الإسلام وتمام نعمة الله على المؤمنين." },
+    { surah: "سورة المائدة", verse: "وَتَعَاوَنُوا عَلَى ـــــــ وَالتَّقْوَى وَلَا تَعَاوَنُوا عَلَى الْإِثْمِ وَالْعُدْوَانِ", options: ["الْبِرِّ", "الْخَيْرِ", "الصَّلَاحِ", "الرُّشْدِ"], answer: 0, tafsir: "دعوة إلى التكاتف في كل خير وطاعة وتقوى، والامتناع عن الإعانة على المعصية والعدوان." },
+    { surah: "سورة الأنعام", verse: "قُلْ إِنَّ صَلَاتِي وَنُسُكِي وَمَحْيَايَ وَمَمَاتِي لِلَّهِ ـــــــ", options: ["رَبِّ الْعَالَمِينَ", "ذِي الْجَلَالِ", "الْغَفُورِ الرَّحِيمِ", "الْحَيِّ الْقَيُّومِ"], answer: 0, tafsir: "إخلاص الحياة والموت والعبادة كلها لله وحده لا شريك له." },
+    { surah: "سورة الأعراف", verse: "خُذِ الْعَفْوَ وَأْمُرْ بِالْعُرْفِ وَأَعْرِضْ عَنِ ـــــــ", options: ["الْجَاهِلِينَ", "الْمُعْرِضِينَ", "الظَّالِمِينَ", "الْمُكَذِّبِينَ"], answer: 0, tafsir: "من مكارم الأخلاق: السماحة في معاملة الناس، والأمر بالمعروف، وعدم مجاراة السفهاء." },
+    { surah: "سورة التوبة", verse: "إِنَّ اللَّهَ مَعَ ـــــــ", options: ["الْمُتَّقِينَ", "الصَّابِرِينَ", "الْمُحْسِنِينَ", "الصَّادِقِينَ"], answer: 0, tafsir: "معية الله الخاصة بالمتقين تقتضي النصر والتأييد والحفظ والتسديد." },
+    { surah: "سورة التوبة", verse: "ـــــــ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ", options: ["حَسْبِيَ", "كَافِيَ", "نَاصِرِيَ", "حَافِظِيَ"], answer: 0, tafsir: "كفاية الله لعبده لمن فوّض أمره إليه وتوكل عليه حق التوكل." },
+    { surah: "سورة يونس", verse: "أَلَا إِنَّ أَوْلِيَاءَ اللَّهِ لَا خَوْفٌ عَلَيْهِمْ وَلَا هُمْ ـــــــ", options: ["يَحْزَنُونَ", "يَشْقَوْنَ", "يَضِلُّونَ", "يَنْدَمُونَ"], answer: 0, tafsir: "أولياء الله المؤمنون المتقون ينالون الطمأنينة والأمان في الدنيا والآخرة." },
+    { surah: "سورة هود", verse: "وَمَا مِنْ دَابَّةٍ فِي الْأَرْضِ إِلَّا عَلَى اللَّهِ ـــــــ", options: ["رِزْقُهَا", "حِفْظُهَا", "عِلْمُهَا", "هَدْيُهَا"], answer: 0, tafsir: "تكفّل الله برزق كل مخلوق يدب على الأرض، وهو أعلم بمستقره ومستودعه." },
+    { surah: "سورة هود", verse: "ـــــــ كَمَا أُمِرْتَ", options: ["فَاسْتَقِمْ", "فَاصْبِرْ", "فَاتَّقِ", "فَسَبِّحْ"], answer: 0, tafsir: "الثبات على منهج الله وطاعته كما أُمرت دون إفراط ولا تفريط." },
+    { surah: "سورة يوسف", verse: "قَالَ إِنَّمَا أَشْكُو بَثِّي وَحُزْنِي إِلَى ـــــــ", options: ["اللَّهِ", "رَبِّي", "الْغَفُورِ", "الرَّحِيمِ"], answer: 0, tafsir: "رفع الشكوى والهم والحزن إلى الله وحده هو سبيل السكينة والفرج." },
+    { surah: "سورة الرعد", verse: "أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ ـــــــ", options: ["الْقُلُوبُ", "النُّفُوسُ", "الْأَرْوَاحُ", "الصُّدُورُ"], answer: 0, tafsir: "ذكر الله يزيل قلق القلب ووحشته ويمنحه السكينة والطمأنينة الحقيقية." },
+    { surah: "سورة إبراهيم", verse: "لَئِنْ شَكَرْتُمْ لَأَزِيدَنَّكُمْ وَلَئِنْ كَفَرْتُمْ إِنَّ عَذَابِي ـــــــ", options: ["لَشَدِيدٌ", "لَأَلِيمٌ", "لَعَظِيمٌ", "لَمُهِينٌ"], answer: 0, tafsir: "شكر النعم بالقلب واللسان والعمل سبب لزيادتها وبركتها، وكفرانها يعرّض للعقوبة." },
+    { surah: "سورة الحجر", verse: "إِنَّا نَحْنُ نَزَّلْنَا ـــــــ وَإِنَّا لَهُ لَحَافِظُونَ", options: ["الذِّكْرَ", "الْكِتَابَ", "الْقُرْآنَ", "الْحَقَّ"], answer: 0, tafsir: "تعهد الله بحفظ القرآن الكريم من التحريف والزيادة والنقصان إلى يوم الدين." },
+    { surah: "سورة النحل", verse: "إِنَّ اللَّهَ يَأْمُرُ ـــــــ وَالْإِحْسَانِ", options: ["بِالْعَدْلِ", "بِالرَّحْمَةِ", "بِالتَّقْوَى", "بِالْأَمَانَةِ"], answer: 0, tafsir: "جامعة لمكارم الشريعة: العدل في الحقوق، والإحسان في القول والفعل، وإيتاء ذي القربى." },
+    { surah: "سورة الإسراء", verse: "سُبْحَانَ الَّذِي أَسْرَى بِعَبْدِهِ لَيْلًا مِنَ الْمَسْجِدِ الْحَرَامِ إِلَى ـــــــ", options: ["الْمَسْجِدِ الْأَقْصَى", "جَبَلِ الطُّورِ", "السَّمَاوَاتِ", "الْبَيْتِ الْمَعْمُورِ"], answer: 0, tafsir: "تنزيه لله وتعظيم لقدرته في رحلة الإسراء المباركة بالنبي ﷺ من مكة إلى بيت المقدس." },
+    { surah: "سورة الإسراء", verse: "وَقُلْ رَبِّ ارْحَمْهُمَا كَمَا ـــــــ", options: ["رَبَّيَانِي صَغِيرًا", "أَحْسَنَا إِلَيَّ", "عَلَّمَانِي خَيْرًا", "رَعَيَانِي طِفْلًا"], answer: 0, tafsir: "دعاء مأثور للوالدين بالرحمة وفاءً لتربيتهما ورعايتهما في الصغر." },
+    { surah: "سورة الكهف", verse: "وَالْبَاقِيَاتُ الصَّالِحَاتُ خَيْرٌ عِنْدَ رَبِّكَ ثَوَابًا وَخَيْرٌ ـــــــ", options: ["أَمَلًا", "أَجْرًا", "ذِكْرًا", "فَضْلًا"], answer: 0, tafsir: "الأعمال الصالحة والذكر الطيب أبقى وأفضل عند الله ثواباً ورجاءً من متاع الدنيا الزائل." },
+    { surah: "سورة طه", verse: "قَالَ رَبِّ اشْرَحْ لِي ـــــــ", options: ["صَدْرِي", "قَلْبِي", "أَمْرِي", "بَصَرِي"], answer: 0, tafsir: "دعاء موسى عليه السلام لانشراح صدره وطمأنينة نفسه عند التوجه لدعوة فرعون." },
+    { surah: "سورة طه", verse: "وَقُلْ رَبِّ زِدْنِي ـــــــ", options: ["عِلْمًا", "فَهْمًا", "حِكْمَةً", "إِيمَانًا"], answer: 0, tafsir: "أمر الله نبيه ﷺ بطلب الزيادة من العلم النافع؛ لرفعة شأنه في الدنيا والآخرة." },
+    { surah: "سورة الأنبياء", verse: "وَمَا أَرْسَلْنَاكَ إِلَّا ـــــــ لِلْعَالَمِينَ", options: ["رَحْمَةً", "نَذِيرًا", "بَشِيرًا", "شَهِيدًا"], answer: 0, tafsir: "بعثة النبي محمد ﷺ رحمة شاملة للناس أجمعين وهداية لهم إلى الخير والفلاح." },
+    { surah: "سورة الأنبياء", verse: "لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ ـــــــ", options: ["الظَّالِمِينَ", "الْغَافِلِينَ", "الْخَاسِرِينَ", "الْعَاجِزِينَ"], answer: 0, tafsir: "دعاء يونس عليه السلام في بطن الحوت؛ توحيد وتسبيح واعتراف بالتقصير يفتح باب النجاة." },
+    { surah: "سورة المؤمنون", verse: "ـــــــ الْمُؤْمِنُونَ", options: ["قَدْ أَفْلَحَ", "قَدْ أَصْلَحَ", "قَدْ نَجَا", "قَدْ فَازَ"], answer: 0, tafsir: "بشارة بالفوز والنجاح الأبدي للمؤمنين المتصفين بالخشوع والأمانة والعمل الصالح." },
+    { surah: "سورة النور", verse: "اللَّهُ نُورُ ـــــــ وَالْأَرْضِ", options: ["السَّمَاوَاتِ", "الْعَرْشِ", "الْكَوَاكِبِ", "الْوُجُودِ"], answer: 0, tafsir: "الله منوّر السماوات والأرض وهاديهما، وهو نور المؤمنين في قلوبهم وأعمالهم." },
+    { surah: "سورة الفرقان", verse: "وَعِبَادُ الرَّحْمَنِ الَّذِينَ يَمْشُونَ عَلَى الْأَرْضِ ـــــــ", options: ["هَوْنًا", "سَكِينَةً", "وَقَارًا", "تَوَاضُعًا"], answer: 0, tafsir: "من صفات عباد الرحمن التواضع والسكينة والوقار في مشيهم وسلوكهم دون تكبر." },
+    { surah: "سورة الشعراء", verse: "وَإِذَا ـــــــ فَهُوَ يَشْفِينِ", options: ["مَرِضْتُ", "تَعِبْتُ", "ضَعُفْتُ", "سَقِمْتُ"], answer: 0, tafsir: "نسبة المرض إلى أسبابه أدباً، ونسبة الشفاء إلى الله وحده فهو الشافي المعافي." },
+    { surah: "سورة العنكبوت", verse: "وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ ـــــــ", options: ["سُبُلَنَا", "صِرَاطَنَا", "دِينَنَا", "حَقَّنَا"], answer: 0, tafsir: "من جاهد نفسه في طاعة الله وابتغاء مرضاته هداه الله إلى طرق الخير والرشاد." },
+    { surah: "سورة الأحزاب", verse: "إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى ـــــــ", options: ["النَّبِيِّ", "الْمُؤْمِنِينَ", "الصَّابِرِينَ", "الْمُتَّقِينَ"], answer: 0, tafsir: "ثناء الله على النبي ﷺ ودعاء ملائكته له، وأمر المؤمنين بالصلاة والتسليم عليه." },
+    { surah: "سورة يس", verse: "إِنَّمَا أَمْرُهُ إِذَا أَرَادَ شَيْئًا أَنْ يَقُولَ لَهُ كُنْ ـــــــ", options: ["فَيَكُونُ", "فَيُطِيعُ", "فَيَقُومُ", "فَيَسْتَجِيبُ"], answer: 0, tafsir: "كمال قدرة الله وسرعة نفوذ مشيئته؛ لا يعجزه شيء في الأرض ولا في السماء." },
+    { surah: "سورة الزمر", verse: "قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَى أَنْفُسِهِمْ لَا تَقْنَطُوا مِنْ ـــــــ", options: ["رَحْمَةِ اللَّهِ", "مَغْفِرَةِ اللَّهِ", "فَضْلِ اللَّهِ", "عَفْوِ اللَّهِ"], answer: 0, tafsir: "أعظم آية في الرجاء؛ لا تيأسوا من رحمة الله مهما كثرت الذنوب، فإنه يغفر الذنوب جميعاً." },
+    { surah: "سورة غافر", verse: "وَقَالَ رَبُّكُمُ ـــــــ أَسْتَجِبْ لَكُمْ", options: ["ادْعُونِي", "اسْأَلُونِي", "اطْلُبُونِي", "قُصُّونِي"], answer: 0, tafsir: "دعوة صريحة من الله لعباده إلى اللجوء إليه بالدعاء مع وعده بالإجابة." },
+    { surah: "سورة الحجرات", verse: "إِنَّمَا ـــــــ إِخْوَةٌ", options: ["الْمُؤْمِنُونَ", "الْمُسْلِمُونَ", "الْعِبَادُ", "النَّاسُ"], answer: 0, tafsir: "الأخوة الإيمانية تجمع المؤمنين على المحبة والتناصر وإصلاح ذات البين." },
+    { surah: "سورة الذاريات", verse: "وَمَا خَلَقْتُ الْجِنَّ وَالْإِنْسَ إِلَّا ـــــــ", options: ["لِيَعْبُدُونِ", "لِيَعْرِفُونِي", "لِيُطِيعُونِ", "لِيَشْكُرُونِ"], answer: 0, tafsir: "الحكمة العظمى من خلق الجن والإنس هي عبادة الله وحده وتوحيده." },
+    { surah: "سورة الرحمن", verse: "فَبِأَيِّ آلَاءِ رَبِّكُمَا ـــــــ", options: ["تُكَذِّبَانِ", "تَجْحَدَانِ", "تُنْكِرَانِ", "تَسْتَهْزِئَانِ"], answer: 0, tafsir: "استفهام تقريري يذكّر الإنس والجن بنعم الله المتتابعة ليعترفوا بها ويشكروها." },
+    { surah: "سورة الرحمن", verse: "كُلُّ مَنْ عَلَيْهَا ـــــــ", options: ["فَانٍ", "زَائِلٌ", "هَالِكٌ", "رَاحِلٌ"], answer: 0, tafsir: "كل ما على الأرض من كائنات وأموال سيفنى ويزول، ويبقى وجه ربك ذو الجلال والإكرام." },
+    { surah: "سورة المجادلة", verse: "يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنْكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ ـــــــ", options: ["دَرَجَاتٍ", "مَكَانَةً", "عِزَّةً", "رِفْعَةً"], answer: 0, tafsir: "يرفع الله قدر أهل الإيمان وأهل العلم النافع في الدنيا والآخرة." },
+    { surah: "سورة الطلاق", verse: "وَمَنْ يَتَّقِ اللَّهَ يَجْعَلْ لَهُ ـــــــ", options: ["مَخْرَجًا", "فَرَجًا", "نَصْرًا", "سَعَةً"], answer: 0, tafsir: "من اتقى الله في أقواله وأفعاله جعل الله له مخرجاً من كل ضيق وشدة." },
+    { surah: "سورة الطلاق", verse: "وَمَنْ يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ ـــــــ", options: ["حَسْبُهُ", "نَاصِرُهُ", "مُعِينُهُ", "حَافِظُهُ"], answer: 0, tafsir: "من اعتمد على الله وفوّض أمره إليه كفاه الله ما أهمه." },
+    { surah: "سورة الملك", verse: "تَبَارَكَ الَّذِي بِيَدِهِ ـــــــ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ", options: ["الْمُلْكُ", "الْأَمْرُ", "الْخَيْرُ", "الْفَضْلُ"], answer: 0, tafsir: "تعظيم الله وتقديسه؛ فله الملك المطلق والقدرة التامة على كل شيء." },
+    { surah: "سورة القلم", verse: "وَإِنَّكَ لَعَلَى ـــــــ", options: ["خُلُقٍ عَظِيمٍ", "صِرَاطٍ مُسْتَقِيمٍ", "نُورٍ مُبِينٍ", "فَضْلٍ كَبِيرٍ"], answer: 0, tafsir: "شهادة ربانية للنبي ﷺ بأنه في أعلى مراتب الأخلاق الكريمة والآداب العظيمة." },
+    { surah: "سورة القيامة", verse: "وُجُوهٌ يَوْمَئِذٍ نَاضِرَةٌ * إِلَى رَبِّهَا ـــــــ", options: ["نَاظِرَةٌ", "رَاضِيَةٌ", "آمِنَةٌ", "مُسْتَبْشِرَةٌ"], answer: 0, tafsir: "أعظم نعيم أهل الجنة؛ وجوه مشرقة بهية تنظر إلى وجه ربها الكريم." },
+    { surah: "سورة الضحى", verse: "وَلَلْآخِرَةُ خَيْرٌ لَكَ مِنَ ـــــــ", options: ["الْأُولَى", "الدُّنْيَا", "الْحَيَاةِ", "النِّعْمَةِ"], answer: 0, tafsir: "ما أعدّه الله للنبي ﷺ وللمؤمنين في الآخرة خير وأبقى من متاع الدنيا الأولى." },
+    { surah: "سورة الشرح", verse: "فَإِنَّ مَعَ ـــــــ يُسْرًا", options: ["الْعُسْرِ", "الضِّيقِ", "الشِّدَّةِ", "الْكَرْبِ"], answer: 0, tafsir: "بشارة عظيمة؛ مع كل ضيق وعسر يسر يلازمه ويتلوه بإذن الله." },
+    { surah: "سورة العلق", verse: "اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي ـــــــ", options: ["خَلَقَ", "عَلَّمَ", "هَدَى", "رَزَقَ"], answer: 0, tafsir: "أول ما نزل من القرآن؛ دعوة للقراءة وطلب العلم مقروناً باسم الله وتعظيمه." },
+    { surah: "سورة العلق", verse: "ـــــــ وَاقْتَرِبْ", options: ["وَاسْجُدْ", "وَارْكَعْ", "وَسَبِّحْ", "وَادْعُ"], answer: 0, tafsir: "السجود لله خضوعاً وتذللاً هو أقرب حال يكون فيها العبد من ربه." },
+    { surah: "سورة القدر", verse: "لَيْلَةُ الْقَدْرِ خَيْرٌ مِنْ ـــــــ", options: ["أَلْفِ شَهْرٍ", "مِائَةِ عَامٍ", "أَلْفِ عَامٍ", "خَمْسِينَ سَنَةً"], answer: 0, tafsir: "العمل الصالح في ليلة القدر خير وأكثر أجراً من العمل في ألف شهر ليس فيها ليلة القدر." },
+    { surah: "سورة الزلزلة", verse: "فَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا ـــــــ", options: ["يَرَهُ", "يَجِدْهُ", "يُنَلْهُ", "يُجْزَ بِهِ"], answer: 0, tafsir: "لا يضيع عند الله أدنى مثقال ذرة من خير، بل يراه العبد ويجد ثوابه يوم القيامة." },
+    { surah: "سورة العصر", verse: "إِنَّ الْإِنْسَانَ لَفِي ـــــــ", options: ["خُسْرٍ", "غَفْلَةٍ", "ضَلَالٍ", "شَقَاءٍ"], answer: 0, tafsir: "الناس في خسران إلا من اتصف بأربع صفات: الإيمان، والعمل الصالح، والتواصي بالحق، والتواصي بالصبر." },
+    { surah: "سورة الكوثر", verse: "إِنَّا أَعْطَيْنَاكَ ـــــــ", options: ["الْكَوْثَرَ", "النَّصْرَ", "الْفَتْحَ", "الْخَيْرَ"], answer: 0, tafsir: "امتنّ الله على نبيه ﷺ بإعطائه الكوثر وهو الخير الكثير ومنه نهر في الجنة." },
+    { surah: "سورة الإخلاص", verse: "قُلْ هُوَ اللَّهُ ـــــــ", options: ["أَحَدٌ", "وَاحِدٌ", "صَمَدٌ", "حَكِيمٌ"], answer: 0, tafsir: "إعلان وحدانية الله المطلقة التي لا شريك له ولا شبيه ولا نظير." },
+    { surah: "سورة الإخلاص", verse: "اللَّهُ ـــــــ", options: ["الصَّمَدُ", "الْأَحَدُ", "الْعَزِيزُ", "الْغَفُورُ"], answer: 0, tafsir: "الصمد هو السيد الكامل في صفاته الذي تقصده الخلائق وتفتقر إليه في حوائجها." },
+    { surah: "سورة الناس", verse: "مِنْ شَرِّ الْوَسْوَاسِ ـــــــ", options: ["الْخَنَّاسِ", "الْغَوَّاصِ", "الْوَسَّاسِ", "الْخَفَّاسِ"], answer: 0, tafsir: "الشيطان الذي يوسوس في صدور الناس فإذا ذُكر الله خنس وانقبض." }
+];
+
 /* ================= إعدادات المسارات الثلاثة للقلب ================= */
 const HEART_LAYERS = [
     { count: 18, scale: 1.0, speedFactor: 1.0, direction: 1 },
@@ -168,15 +245,8 @@ const HEART_LAYERS = [
 ];
 
 const RAINBOW_PALETTE = [
-    "#ff8fab",
-    "#ffb3c6",
-    "#ffd6a5",
-    "#fdffb6",
-    "#caffbf",
-    "#9bf6ff",
-    "#a0c4ff",
-    "#bdb2ff",
-    "#ffc6ff"
+    "#ff8fab", "#ffb3c6", "#ffd6a5", "#fdffb6",
+    "#caffbf", "#9bf6ff", "#a0c4ff", "#bdb2ff", "#ffc6ff"
 ];
 
 /* ================= عناصر الصفحة ================= */
@@ -189,6 +259,8 @@ const togglePassBtn = document.getElementById('togglePass');
 const unlockBtn = document.getElementById('unlockBtn');
 const openGameFromGateBtn = document.getElementById('openGameFromGateBtn');
 const openGameFromLetterBtn = document.getElementById('openGameFromLetterBtn');
+const openVerseFromGateBtn = document.getElementById('openVerseFromGateBtn');
+const openVerseFromLetterBtn = document.getElementById('openVerseFromLetterBtn');
 const closeBtn = document.getElementById('closeBtn');
 const muteBtn = document.getElementById('muteBtn');
 const equalizer = document.getElementById('equalizer');
@@ -198,6 +270,7 @@ const audioControlWrap = document.getElementById('audioControlWrap');
 const errorEl = document.getElementById('error');
 const hintEl = document.getElementById('hint');
 const song = document.getElementById('song');
+const gameSong = document.getElementById('gameSong');
 const heartsRain = document.getElementById('heartsRain');
 const rosesField = document.getElementById('rosesField');
 const particlesContainer = document.getElementById('particles');
@@ -206,13 +279,11 @@ const typewriterEl = document.getElementById('typewriterText');
 const whisperTextEl = document.getElementById('whisperText');
 const whisperBtn = document.getElementById('whisperBtn');
 
-/* --- عناصر التأثيرات الإضافية --- */
 const ambientCanvas = document.getElementById('ambientCanvas');
 const ambientCtx = ambientCanvas ? ambientCanvas.getContext('2d') : null;
 const shootingStarsContainer = document.getElementById('shootingStars');
 const toggleAmbientEffects = document.getElementById('toggleAmbientEffects');
 
-/* --- عناصر قلب اللغات المدمج والإعدادات --- */
 const openHeartBtn = document.getElementById('openHeartBtn');
 const backToLetterBtn = document.getElementById('backToLetterBtn');
 const heartView = document.getElementById('heartView');
@@ -234,7 +305,7 @@ const speedValue = document.getElementById('speedValue');
 const toggleRosesRain = document.getElementById('toggleRosesRain');
 const resetSettingsBtn = document.getElementById('resetSettingsBtn');
 
-/* --- عناصر لعبة المسابقة الإسلامية --- */
+/* --- عناصر المسابقة الإسلامية --- */
 const gameView = document.getElementById('gameView');
 const quizCounter = document.getElementById('quizCounter');
 const quizScore = document.getElementById('quizScore');
@@ -262,6 +333,31 @@ const finalCorrectVal = document.getElementById('finalCorrectVal');
 const highScoreVal = document.getElementById('highScoreVal');
 const restartQuizBtn = document.getElementById('restartQuizBtn');
 
+/* --- عناصر لعبة إكمال الآيات --- */
+const verseView = document.getElementById('verseView');
+const verseCounter = document.getElementById('verseCounter');
+const verseScore = document.getElementById('verseScore');
+const verseStreak = document.getElementById('verseStreak');
+const verseTimerWrap = document.getElementById('verseTimerWrap');
+const verseTimerRingProgress = document.getElementById('verseTimerRingProgress');
+const verseTimerText = document.getElementById('verseTimerText');
+const verseProgressFill = document.getElementById('verseProgressFill');
+const verseSurahBadge = document.getElementById('verseSurahBadge');
+const verseBanner = document.getElementById('verseBanner');
+const versePlayArea = document.getElementById('versePlayArea');
+const verseText = document.getElementById('verseText');
+const verseOptionsGrid = document.getElementById('verseOptionsGrid');
+const verseTafsirBox = document.getElementById('verseTafsirBox');
+const verseTafsirCountdown = document.getElementById('verseTafsirCountdown');
+const verseTafsirText = document.getElementById('verseTafsirText');
+const verseResultArea = document.getElementById('verseResultArea');
+const verseResultTitle = document.getElementById('verseResultTitle');
+const verseResultSubtitle = document.getElementById('verseResultSubtitle');
+const verseFinalScoreVal = document.getElementById('verseFinalScoreVal');
+const verseFinalCorrectVal = document.getElementById('verseFinalCorrectVal');
+const verseHighScoreVal = document.getElementById('verseHighScoreVal');
+const restartVerseBtn = document.getElementById('restartVerseBtn');
+
 const isSmallScreen = () => window.matchMedia('(max-width: 767px)').matches;
 const isCoarsePointer = () => window.matchMedia('(pointer: coarse)').matches;
 const isAppleMobile = () =>
@@ -280,6 +376,59 @@ let rosesRainEnabled = true;
 let ambientEffectsEnabled = true;
 let letterUnlocked = false;
 let gameOpenedFromGate = false;
+
+function randomBetween(min, max) {
+    return min + Math.random() * (max - min);
+}
+
+function shuffleArray(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+}
+
+function getActiveAudio() {
+    const inGame = gameView && !gameView.hidden;
+    const inVerse = verseView && !verseView.hidden;
+    if ((inGame || inVerse) && gameSong) {
+        return gameSong;
+    }
+    return song;
+}
+
+function syncAudioTrack() {
+    const inGame = gameView && !gameView.hidden;
+    const inVerse = verseView && !verseView.hidden;
+    const inOverlay = overlay && !overlay.hidden;
+
+    if (!inOverlay) {
+        if (song) song.pause();
+        if (gameSong) gameSong.pause();
+        updateEqualizer();
+        return;
+    }
+
+    const vol = volumeSlider ? parseFloat(volumeSlider.value) : lastSavedVolume;
+    const shouldPlay = (inGame || inVerse) || letterUnlocked;
+
+    if (inGame || inVerse) {
+        if (song) song.pause();
+        if (gameSong && shouldPlay) {
+            applyVolume(vol);
+            gameSong.play().catch(() => { });
+        }
+    } else {
+        if (gameSong) gameSong.pause();
+        if (song && shouldPlay) {
+            applyVolume(vol);
+            song.play().catch(() => { });
+        }
+    }
+    updateEqualizer();
+}
 
 /* ================= محرك الأضواء المتلألئة والشهب ================= */
 const ambientOrbs = [];
@@ -394,7 +543,6 @@ const heartState = {
 
 let heartAnimId = null;
 let lastHeartTime = performance.now();
-
 const HEART_SAMPLES = 1200;
 const heartLookup = [];
 
@@ -583,8 +731,7 @@ function spawnHeartBurst(x, y, count = 12) {
         const angle = (Math.PI * 2 * i) / count + Math.random() * 0.4;
         const speed = Math.random() * 2.4 + 0.9;
         burstParticles.push({
-            x,
-            y,
+            x, y,
             vx: Math.cos(angle) * speed,
             vy: Math.sin(angle) * speed,
             life: 1,
@@ -735,34 +882,37 @@ function stopHeartAnimation() {
 function openHeartView() {
     closeSettings();
     stopQuizTimer();
+    stopVerseTimers();
     if (flightAssembly) flightAssembly.hidden = true;
     if (gameView) gameView.hidden = true;
+    if (verseView) verseView.hidden = true;
     if (heartView) heartView.hidden = false;
     if (backToLetterBtn) {
         backToLetterBtn.textContent = 'العودة للرسالة 💌';
         backToLetterBtn.hidden = false;
     }
-
-    requestAnimationFrame(() => {
-        startHeartAnimation();
-    });
+    syncAudioTrack();
+    requestAnimationFrame(() => startHeartAnimation());
 }
 
 function closeSubViewsToLetter() {
     closeSettings();
     stopHeartAnimation();
     stopQuizTimer();
+    stopVerseTimers();
     if (heartView) heartView.hidden = true;
     if (gameView) gameView.hidden = true;
+    if (verseView) verseView.hidden = true;
     if (backToLetterBtn) backToLetterBtn.hidden = true;
     if (flightAssembly) flightAssembly.hidden = false;
+    syncAudioTrack();
 }
 
 buildHeartLookup();
 createHeartWords();
 
 /* ================= محرك لعبة المسابقة الإسلامية (100 سؤال) ================= */
-const TIMER_CIRCUMFERENCE = 2 * Math.PI * 20; // 125.66
+const TIMER_CIRCUMFERENCE = 2 * Math.PI * 20;
 const OPTION_LETTERS = ['أ', 'ب', 'ج', 'د'];
 
 const quizState = {
@@ -783,29 +933,15 @@ const quizState = {
     }
 };
 
-function shuffleArray(arr) {
-    const copy = arr.slice();
-    for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-    }
-    return copy;
-}
-
 function buildRandomQuizDeck() {
-    const shuffledQuestions = shuffleArray(ISLAMIC_QUESTIONS);
-    return shuffledQuestions.map((item) => {
-        const indexedOptions = item.options.map((text, idx) => ({
+    return shuffleArray(ISLAMIC_QUESTIONS).map((item) => ({
+        q: item.q,
+        options: shuffleArray(item.options.map((text, idx) => ({
             text,
             isCorrect: idx === item.answer
-        }));
-        const shuffledOptions = shuffleArray(indexedOptions);
-        return {
-            q: item.q,
-            options: shuffledOptions,
-            hint: item.hint
-        };
-    });
+        }))),
+        hint: item.hint
+    }));
 }
 
 function showQuizBanner(message) {
@@ -821,7 +957,7 @@ function hideQuizBanner() {
 }
 
 function updateLifelinesUI() {
-    const isSecondHalf = quizState.currentIndex >= 49; // السؤال 50 فما فوق (index 49 = سؤال 50)
+    const isSecondHalf = quizState.currentIndex >= 49;
     if (lifelinesPhase) {
         lifelinesPhase.textContent = isSecondHalf
             ? 'المرحلة الثانية (50 - 100) ✨'
@@ -898,13 +1034,14 @@ function startQuizTimer() {
 
         if (quizState.timeLeft <= 0) {
             stopQuizTimer();
-            handleQuizAnswer(-1); // انتهاء الوقت
+            handleQuizAnswer(-1);
         }
     }, 1000);
 }
 
 function startNewQuizGame() {
     stopQuizTimer();
+    stopVerseTimers();
     quizState.deck = buildRandomQuizDeck();
     quizState.currentIndex = 0;
     quizState.score = 0;
@@ -913,11 +1050,7 @@ function startNewQuizGame() {
     quizState.answered = false;
     quizState.timerFrozen = false;
     quizState.lifelinesReplenishedAt50 = false;
-    quizState.lifelines = {
-        fiftyFifty: true,
-        freezeTime: true,
-        smartHint: true
-    };
+    quizState.lifelines = { fiftyFifty: true, freezeTime: true, smartHint: true };
 
     if (quizResultArea) quizResultArea.hidden = true;
     if (quizPlayArea) quizPlayArea.hidden = false;
@@ -932,14 +1065,9 @@ function renderCurrentQuizQuestion() {
         return;
     }
 
-    // عند الوصول للسؤال 50 (index === 49) يتم تجديد جميع المساعدات مرة أخرى!
     if (quizState.currentIndex === 49 && !quizState.lifelinesReplenishedAt50) {
         quizState.lifelinesReplenishedAt50 = true;
-        quizState.lifelines = {
-            fiftyFifty: true,
-            freezeTime: true,
-            smartHint: true
-        };
+        quizState.lifelines = { fiftyFifty: true, freezeTime: true, smartHint: true };
         showQuizBanner('🎉 ما شاء الله! وصلتِ إلى السؤال 50 — تم تجديد جميع وسائل المساعدة مرة أخرى ✨');
         spawnClickHearts(window.innerWidth / 2, window.innerHeight / 2, 12);
     } else {
@@ -957,9 +1085,7 @@ function renderCurrentQuizQuestion() {
         quizProgressFill.style.width = `${((qNumber / total) * 100).toFixed(1)}%`;
     }
 
-    if (quizQuestionText) {
-        quizQuestionText.textContent = currentItem.q;
-    }
+    if (quizQuestionText) quizQuestionText.textContent = currentItem.q;
 
     if (quizOptionsGrid) {
         quizOptionsGrid.innerHTML = '';
@@ -979,12 +1105,10 @@ function renderCurrentQuizQuestion() {
 
             btn.appendChild(letterSpan);
             btn.appendChild(textSpan);
-
             btn.addEventListener('click', (e) => {
                 e.stopPropagation();
                 handleQuizAnswer(idx, e);
             });
-
             quizOptionsGrid.appendChild(btn);
         });
     }
@@ -1002,10 +1126,7 @@ function handleQuizAnswer(selectedIdx, eventObj) {
     const optionButtons = quizOptionsGrid
         ? Array.from(quizOptionsGrid.querySelectorAll('.quiz-option-btn'))
         : [];
-
-    optionButtons.forEach((btn) => {
-        btn.disabled = true;
-    });
+    optionButtons.forEach((btn) => { btn.disabled = true; });
 
     const correctIdx = currentItem.options.findIndex((o) => o.isCorrect);
     const isCorrect = selectedIdx === correctIdx;
@@ -1021,7 +1142,7 @@ function handleQuizAnswer(selectedIdx, eventObj) {
         const earned = 100 + speedBonus;
         quizState.score += earned;
 
-        if (quizScore) quizScore.textContent = `النقاط: ${quizScore ? quizState.score : 0} ⭐`;
+        if (quizScore) quizScore.textContent = `النقاط: ${quizState.score} ⭐`;
         if (quizStreak) quizStreak.textContent = `🔥 ${quizState.streak}`;
         showQuizBanner(`✅ أحسنتِ! إجابة صحيحة (+${earned} نقطة) 🌟`);
 
@@ -1086,29 +1207,24 @@ function finishQuizGame() {
     spawnJoyBurst(window.innerWidth / 2, window.innerHeight / 2, 18);
 }
 
-/* --- ربط أزرار وسائل المساعدة --- */
 if (lifeline5050) {
     lifeline5050.addEventListener('click', (e) => {
         e.stopPropagation();
         if (!quizState.lifelines.fiftyFifty || quizState.answered) return;
-
         const currentItem = quizState.deck[quizState.currentIndex];
         const wrongIndices = currentItem.options
             .map((opt, idx) => (!opt.isCorrect ? idx : -1))
             .filter((idx) => idx !== -1);
-
         const toEliminate = shuffleArray(wrongIndices).slice(0, 2);
         const optionButtons = quizOptionsGrid
             ? Array.from(quizOptionsGrid.querySelectorAll('.quiz-option-btn'))
             : [];
-
         toEliminate.forEach((idx) => {
             if (optionButtons[idx]) {
                 optionButtons[idx].classList.add('eliminated');
                 optionButtons[idx].disabled = true;
             }
         });
-
         quizState.lifelines.fiftyFifty = false;
         showQuizBanner('✂️ تم حذف إجابتين خاطئتين! اختاري من الإجابتين المتبقيتين ✨');
         updateLifelinesUI();
@@ -1119,7 +1235,6 @@ if (lifelineFreeze) {
     lifelineFreeze.addEventListener('click', (e) => {
         e.stopPropagation();
         if (!quizState.lifelines.freezeTime || quizState.answered || quizState.timerFrozen) return;
-
         quizState.lifelines.freezeTime = false;
         quizState.timerFrozen = true;
         updateTimerVisuals();
@@ -1132,7 +1247,6 @@ if (lifelineHint) {
     lifelineHint.addEventListener('click', (e) => {
         e.stopPropagation();
         if (!quizState.lifelines.smartHint || quizState.answered) return;
-
         const currentItem = quizState.deck[quizState.currentIndex];
         quizState.lifelines.smartHint = false;
         showQuizBanner(`💡 تلميح: ${currentItem.hint}`);
@@ -1150,6 +1264,7 @@ if (restartQuizBtn) {
 function openQuizGame(fromGate = false) {
     closeSettings();
     stopHeartAnimation();
+    stopVerseTimers();
     gameOpenedFromGate = fromGate;
 
     if (fromGate) {
@@ -1157,6 +1272,7 @@ function openQuizGame(fromGate = false) {
         if (overlay) overlay.hidden = false;
         if (flightAssembly) flightAssembly.hidden = true;
         if (heartView) heartView.hidden = true;
+        if (verseView) verseView.hidden = true;
         if (gameView) gameView.hidden = false;
         if (backToLetterBtn) backToLetterBtn.hidden = true;
         if (closeBtn) closeBtn.textContent = 'العودة للرئيسية 🏠';
@@ -1164,6 +1280,7 @@ function openQuizGame(fromGate = false) {
     } else {
         if (flightAssembly) flightAssembly.hidden = true;
         if (heartView) heartView.hidden = true;
+        if (verseView) verseView.hidden = true;
         if (gameView) gameView.hidden = false;
         if (backToLetterBtn) {
             backToLetterBtn.textContent = 'العودة للرسالة 💌';
@@ -1172,7 +1289,329 @@ function openQuizGame(fromGate = false) {
         if (closeBtn) closeBtn.textContent = 'إغلاق الرسالة 🌸';
     }
 
+    syncAudioTrack();
     startNewQuizGame();
+}
+
+/* ================= محرك لعبة إكمال الآيات القرآنية ================= */
+const verseState = {
+    deck: [],
+    currentIndex: 0,
+    score: 0,
+    correctCount: 0,
+    streak: 0,
+    timeLeft: 20,
+    timerId: null,
+    tafsirTimerId: null,
+    answered: false
+};
+
+function buildRandomVerseDeck() {
+    return shuffleArray(QURAN_VERSES).map((item) => ({
+        surah: item.surah,
+        verse: item.verse,
+        options: shuffleArray(item.options.map((text, idx) => ({
+            text,
+            isCorrect: idx === item.answer
+        }))),
+        tafsir: item.tafsir
+    }));
+}
+
+function showVerseBanner(message) {
+    if (!verseBanner) return;
+    verseBanner.textContent = message;
+    verseBanner.hidden = false;
+}
+
+function hideVerseBanner() {
+    if (!verseBanner) return;
+    verseBanner.hidden = true;
+    verseBanner.textContent = '';
+}
+
+function updateVerseTimerVisuals() {
+    if (verseTimerText) verseTimerText.textContent = String(verseState.timeLeft);
+    if (verseTimerRingProgress) {
+        const ratio = Math.max(0, verseState.timeLeft / 20);
+        const offset = TIMER_CIRCUMFERENCE * (1 - ratio);
+        verseTimerRingProgress.style.strokeDashoffset = offset.toFixed(2);
+    }
+    if (verseTimerWrap) {
+        verseTimerWrap.classList.remove('warning', 'danger');
+        if (verseState.timeLeft <= 5) {
+            verseTimerWrap.classList.add('danger');
+        } else if (verseState.timeLeft <= 10) {
+            verseTimerWrap.classList.add('warning');
+        }
+    }
+}
+
+function stopVerseTimers() {
+    if (verseState.timerId) {
+        clearInterval(verseState.timerId);
+        verseState.timerId = null;
+    }
+    if (verseState.tafsirTimerId) {
+        clearInterval(verseState.tafsirTimerId);
+        verseState.tafsirTimerId = null;
+    }
+}
+
+function startVerseTimer() {
+    stopVerseTimers();
+    verseState.timeLeft = 20;
+    updateVerseTimerVisuals();
+
+    verseState.timerId = setInterval(() => {
+        if (verseState.answered) return;
+        if (!verseView || verseView.hidden) {
+            stopVerseTimers();
+            return;
+        }
+        verseState.timeLeft--;
+        updateVerseTimerVisuals();
+
+        if (verseState.timeLeft <= 0) {
+            stopVerseTimers();
+            handleVerseAnswer(-1);
+        }
+    }, 1000);
+}
+
+function renderFormattedVerse(rawVerse, filledWord = null) {
+    if (!verseText) return;
+    const escaped = rawVerse
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    const replacement = filledWord
+        ? `<span class="verse-filled-word">${filledWord}</span>`
+        : `<span class="verse-blank">ـــــــ</span>`;
+    verseText.innerHTML = escaped.replace(/ـــــــ/g, replacement);
+}
+
+function startNewVerseGame() {
+    stopVerseTimers();
+    stopQuizTimer();
+    verseState.deck = buildRandomVerseDeck();
+    verseState.currentIndex = 0;
+    verseState.score = 0;
+    verseState.correctCount = 0;
+    verseState.streak = 0;
+    verseState.answered = false;
+
+    if (verseResultArea) verseResultArea.hidden = true;
+    if (versePlayArea) versePlayArea.hidden = false;
+    if (verseTafsirBox) verseTafsirBox.hidden = true;
+    hideVerseBanner();
+    renderCurrentVerseQuestion();
+}
+
+function renderCurrentVerseQuestion() {
+    const total = verseState.deck.length;
+    if (verseState.currentIndex >= total) {
+        finishVerseGame();
+        return;
+    }
+
+    verseState.answered = false;
+    if (verseTafsirBox) verseTafsirBox.hidden = true;
+    hideVerseBanner();
+
+    const currentItem = verseState.deck[verseState.currentIndex];
+    const vNum = verseState.currentIndex + 1;
+
+    if (verseCounter) verseCounter.textContent = `الآية ${vNum} / ${total}`;
+    if (verseScore) verseScore.textContent = `النقاط: ${verseState.score} ⭐`;
+    if (verseStreak) verseStreak.textContent = `🔥 ${verseState.streak}`;
+    if (verseProgressFill) {
+        verseProgressFill.style.width = `${((vNum / total) * 100).toFixed(1)}%`;
+    }
+    if (verseSurahBadge) {
+        verseSurahBadge.textContent = `📖 ${currentItem.surah}`;
+    }
+
+    renderFormattedVerse(currentItem.verse, null);
+
+    if (verseOptionsGrid) {
+        verseOptionsGrid.innerHTML = '';
+        currentItem.options.forEach((opt, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'quiz-option-btn';
+            btn.dataset.index = String(idx);
+
+            const letterSpan = document.createElement('span');
+            letterSpan.className = 'option-letter';
+            letterSpan.textContent = OPTION_LETTERS[idx];
+
+            const textSpan = document.createElement('span');
+            textSpan.className = 'option-text';
+            textSpan.textContent = opt.text;
+
+            btn.appendChild(letterSpan);
+            btn.appendChild(textSpan);
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                handleVerseAnswer(idx, e);
+            });
+            verseOptionsGrid.appendChild(btn);
+        });
+    }
+
+    startVerseTimer();
+}
+
+function handleVerseAnswer(selectedIdx, eventObj) {
+    if (verseState.answered) return;
+    verseState.answered = true;
+    stopVerseTimers();
+
+    const currentItem = verseState.deck[verseState.currentIndex];
+    const optionButtons = verseOptionsGrid
+        ? Array.from(verseOptionsGrid.querySelectorAll('.quiz-option-btn'))
+        : [];
+    optionButtons.forEach((btn) => { btn.disabled = true; });
+
+    const correctIdx = currentItem.options.findIndex((o) => o.isCorrect);
+    const correctWord = currentItem.options[correctIdx].text;
+    const isCorrect = selectedIdx === correctIdx;
+
+    if (optionButtons[correctIdx]) {
+        optionButtons[correctIdx].classList.add('correct');
+    }
+
+    renderFormattedVerse(currentItem.verse, correctWord);
+
+    if (isCorrect) {
+        verseState.correctCount++;
+        verseState.streak++;
+        const earned = 100 + verseState.timeLeft * 5;
+        verseState.score += earned;
+
+        if (verseScore) verseScore.textContent = `النقاط: ${verseState.score} ⭐`;
+        if (verseStreak) verseStreak.textContent = `🔥 ${verseState.streak}`;
+        showVerseBanner(`✅ أحسنتِ! إكمال صحيح (+${earned} نقطة) ✨`);
+
+        if (eventObj && eventObj.clientX) {
+            spawnClickHearts(eventObj.clientX, eventObj.clientY, 8);
+        }
+    } else {
+        verseState.streak = 0;
+        verseState.score -= 50;
+        if (verseScore) verseScore.textContent = `النقاط: ${verseState.score} ⭐`;
+        if (verseStreak) verseStreak.textContent = '🔥 0';
+
+        if (selectedIdx >= 0 && optionButtons[selectedIdx]) {
+            optionButtons[selectedIdx].classList.add('wrong');
+            showVerseBanner(`❌ إجابة غير صحيحة (-50 نقطة) — الكلمة الصحيحة: ${correctWord}`);
+        } else {
+            showVerseBanner(`⏰ انتهى الوقت! (-50 نقطة) — الكلمة الصحيحة: ${correctWord}`);
+        }
+    }
+
+    if (verseTafsirBox && verseTafsirText) {
+        verseTafsirText.textContent = currentItem.tafsir;
+        verseTafsirBox.hidden = false;
+    }
+
+    let tafsirLeft = 5;
+    if (verseTafsirCountdown) verseTafsirCountdown.textContent = `${tafsirLeft} ث`;
+
+    verseState.tafsirTimerId = setInterval(() => {
+        if (!verseView || verseView.hidden) {
+            stopVerseTimers();
+            return;
+        }
+        tafsirLeft--;
+        if (verseTafsirCountdown) {
+            verseTafsirCountdown.textContent = `${Math.max(0, tafsirLeft)} ث`;
+        }
+        if (tafsirLeft <= 0) {
+            stopVerseTimers();
+            verseState.currentIndex++;
+            renderCurrentVerseQuestion();
+        }
+    }, 1000);
+}
+
+function finishVerseGame() {
+    stopVerseTimers();
+    hideVerseBanner();
+    if (verseTafsirBox) verseTafsirBox.hidden = true;
+
+    let savedHigh = 0;
+    try {
+        savedHigh = parseInt(localStorage.getItem('shaimaa_quran_verse_high') || '0', 10) || 0;
+        if (verseState.score > savedHigh) {
+            savedHigh = verseState.score;
+            localStorage.setItem('shaimaa_quran_verse_high', String(savedHigh));
+        }
+    } catch (_) {
+        savedHigh = verseState.score;
+    }
+
+    if (verseFinalScoreVal) verseFinalScoreVal.textContent = `${verseState.score} ⭐`;
+    if (verseFinalCorrectVal) verseFinalCorrectVal.textContent = `${verseState.correctCount} / ${verseState.deck.length}`;
+    if (verseHighScoreVal) verseHighScoreVal.textContent = `${savedHigh} ⭐`;
+
+    if (verseResultTitle && verseResultSubtitle) {
+        const ratio = verseState.correctCount / Math.max(1, verseState.deck.length);
+        if (ratio >= 0.8) {
+            verseResultTitle.textContent = 'ما شاء الله! حفظ وتدبّر متميز 📖✨';
+            verseResultSubtitle.textContent = 'نفعكِ الله بالقرآن الكريم وجعله نوراً في قلبكِ ودربكِ 🌸';
+        } else if (ratio >= 0.5) {
+            verseResultTitle.textContent = 'أحسنتِ! تلاوة وتدبّر مبارك 🌿';
+            verseResultSubtitle.textContent = 'مراجعة جميلة ومثمرة، جربي جولة جديدة بترتيب عشوائي 💖';
+        } else {
+            verseResultTitle.textContent = 'محاولة مباركة ومفيدة 🌷';
+            verseResultSubtitle.textContent = 'كل آية تقرئينها وتتدبرين تفسيرها خير وبركة، أعيدي المحاولة 🌟';
+        }
+    }
+
+    if (versePlayArea) versePlayArea.hidden = true;
+    if (verseResultArea) verseResultArea.hidden = false;
+    spawnJoyBurst(window.innerWidth / 2, window.innerHeight / 2, 18);
+}
+
+if (restartVerseBtn) {
+    restartVerseBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        startNewVerseGame();
+    });
+}
+
+function openVerseGame(fromGate = false) {
+    closeSettings();
+    stopHeartAnimation();
+    stopQuizTimer();
+    gameOpenedFromGate = fromGate;
+
+    if (fromGate) {
+        if (gate) gate.hidden = true;
+        if (overlay) overlay.hidden = false;
+        if (flightAssembly) flightAssembly.hidden = true;
+        if (heartView) heartView.hidden = true;
+        if (gameView) gameView.hidden = true;
+        if (verseView) verseView.hidden = false;
+        if (backToLetterBtn) backToLetterBtn.hidden = true;
+        if (closeBtn) closeBtn.textContent = 'العودة للرئيسية 🏠';
+        if (rosesRainEnabled) startHeartsRain();
+    } else {
+        if (flightAssembly) flightAssembly.hidden = true;
+        if (heartView) heartView.hidden = true;
+        if (gameView) gameView.hidden = true;
+        if (verseView) verseView.hidden = false;
+        if (backToLetterBtn) {
+            backToLetterBtn.textContent = 'العودة للرسالة 💌';
+            backToLetterBtn.hidden = false;
+        }
+        if (closeBtn) closeBtn.textContent = 'إغلاق الرسالة 🌸';
+    }
+
+    syncAudioTrack();
+    startNewVerseGame();
 }
 
 /* ================= فتح وإغلاق لوحة الإعدادات ================= */
@@ -1200,7 +1639,7 @@ function toggleSettings(e) {
     }
 }
 
-/* ================= ربط أحداث القلب واللعبة والإعدادات ================= */
+/* ================= ربط أحداث القلب والألعاب والإعدادات ================= */
 if (openHeartBtn) {
     openHeartBtn.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -1222,6 +1661,22 @@ if (openGameFromGateBtn) {
         e.stopPropagation();
         spawnClickHearts(e.clientX, e.clientY, 8);
         openQuizGame(true);
+    });
+}
+
+if (openVerseFromLetterBtn) {
+    openVerseFromLetterBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        spawnClickHearts(e.clientX, e.clientY, 8);
+        openVerseGame(false);
+    });
+}
+
+if (openVerseFromGateBtn) {
+    openVerseFromGateBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        spawnClickHearts(e.clientX, e.clientY, 8);
+        openVerseGame(true);
     });
 }
 
@@ -1283,10 +1738,7 @@ document.querySelectorAll('.chip-grid').forEach((group) => {
             heartState.font = val;
         } else if (controlType === 'theme' && heartStageCard) {
             heartStageCard.classList.remove(
-                'theme-red',
-                'theme-pink',
-                'theme-gold',
-                'theme-rainbow'
+                'theme-red', 'theme-pink', 'theme-gold', 'theme-rainbow'
             );
             heartStageCard.classList.add(val);
             heartState.theme = val;
@@ -1339,13 +1791,8 @@ if (resetSettingsBtn) {
 
         if (heartStageCard) {
             heartStageCard.classList.remove(
-                'font-ruqaa',
-                'font-amiri',
-                'font-modern',
-                'theme-red',
-                'theme-pink',
-                'theme-gold',
-                'theme-rainbow'
+                'font-ruqaa', 'font-amiri', 'font-modern',
+                'theme-red', 'theme-pink', 'theme-gold', 'theme-rainbow'
             );
             heartStageCard.classList.add('font-ruqaa', 'theme-red');
         }
@@ -1370,51 +1817,46 @@ if (resetSettingsBtn) {
     });
 }
 
-/* ================= معالج الصوت المخصص لدعم الآيفون والآيباد والكمبيوتر ================= */
+/* ================= معالج الصوت المخصص ================= */
 let audioCtx = null;
 let gainNode = null;
-let sourceNode = null;
+const connectedMedia = new WeakSet();
 
-function initAppleAudioGain() {
-    if (!song || !isAppleMobile() || gainNode) return;
+function initAppleAudioGainFor(mediaEl) {
+    if (!mediaEl || !isAppleMobile() || connectedMedia.has(mediaEl)) return;
     try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
-        audioCtx = new AudioCtx();
-        sourceNode = audioCtx.createMediaElementSource(song);
-        gainNode = audioCtx.createGain();
-        gainNode.gain.value = song.muted ? 0 : lastSavedVolume;
-        sourceNode.connect(gainNode);
-        gainNode.connect(audioCtx.destination);
-    } catch (_) {
-        gainNode = null;
-    }
+        if (!audioCtx) audioCtx = new AudioCtx();
+        const src = audioCtx.createMediaElementSource(mediaEl);
+        if (!gainNode) {
+            gainNode = audioCtx.createGain();
+            gainNode.gain.value = mediaEl.muted ? 0 : lastSavedVolume;
+            gainNode.connect(audioCtx.destination);
+        }
+        src.connect(gainNode);
+        connectedMedia.add(mediaEl);
+    } catch (_) { }
 }
 
 function applyVolume(rawVal) {
     const val = Math.max(0, Math.min(1, Number.isFinite(rawVal) ? rawVal : 0.85));
     const percent = Math.round(val * 100);
 
-    if (val > 0) {
-        lastSavedVolume = val;
-    }
+    if (val > 0) lastSavedVolume = val;
 
     if (volumeSlider) {
         volumeSlider.value = String(val);
         volumeSlider.style.setProperty('--vol-percent', `${percent}%`);
     }
+    if (volumeValue) volumeValue.textContent = `${percent}%`;
 
-    if (volumeValue) {
-        volumeValue.textContent = `${percent}%`;
-    }
-
-    if (song) {
-        try {
-            song.volume = val;
-        } catch (_) { }
+    [song, gameSong].forEach((mediaEl) => {
+        if (!mediaEl) return;
+        try { mediaEl.volume = val; } catch (_) { }
 
         if (isAppleMobile()) {
-            initAppleAudioGain();
+            initAppleAudioGainFor(mediaEl);
             if (audioCtx && audioCtx.state === 'suspended') {
                 audioCtx.resume().catch(() => { });
             }
@@ -1423,20 +1865,11 @@ function applyVolume(rawVal) {
             }
         }
 
-        if (val === 0) {
-            song.muted = true;
-            if (muteBtn) muteBtn.textContent = '🔇';
-        } else {
-            song.muted = false;
-            if (muteBtn) muteBtn.textContent = '🔊';
-        }
-    }
+        mediaEl.muted = val === 0;
+    });
 
+    if (muteBtn) muteBtn.textContent = val === 0 ? '🔇' : '🔊';
     updateEqualizer();
-}
-
-function randomBetween(min, max) {
-    return min + Math.random() * (max - min);
 }
 
 /* ================= الورود الطائرة في الخلفية ================= */
@@ -1451,9 +1884,7 @@ function initFloatingRoses() {
         const rose = document.createElement('div');
         rose.className = 'real-rose rose-float';
 
-        const size = mobile
-            ? randomBetween(62, 92).toFixed(0)
-            : randomBetween(82, 128).toFixed(0);
+        const size = mobile ? randomBetween(62, 92).toFixed(0) : randomBetween(82, 128).toFixed(0);
         const dur = randomBetween(9, 15.5).toFixed(2);
         const delay = (-randomBetween(0, 14)).toFixed(2);
         const sway = randomBetween(-65, 65).toFixed(1);
@@ -1476,7 +1907,6 @@ function initFloatingRoses() {
 
 initFloatingRoses();
 
-/* ================= تأثير الميل ثلاثي الأبعاد للبطاقة على الكمبيوتر ================= */
 if (gate && !isCoarsePointer()) {
     gate.addEventListener('mousemove', (e) => {
         const rect = gate.getBoundingClientRect();
@@ -1490,7 +1920,6 @@ if (gate && !isCoarsePointer()) {
     });
 }
 
-/* ================= انفجار الورود عند الفتح ================= */
 function spawnJoyBurst(originX, originY, count = 22) {
     const mobile = isSmallScreen();
     const actualCount = mobile ? Math.min(count, 14) : count;
@@ -1505,9 +1934,7 @@ function spawnJoyBurst(originX, originY, count = 22) {
         const ty = Math.sin(angle) * dist - 25;
         const rot = randomBetween(-220, 220).toFixed(0);
         const dur = randomBetween(0.95, 1.45).toFixed(2);
-        const size = mobile
-            ? randomBetween(56, 82).toFixed(0)
-            : randomBetween(72, 108).toFixed(0);
+        const size = mobile ? randomBetween(56, 82).toFixed(0) : randomBetween(72, 108).toFixed(0);
         const endScale = randomBetween(1.05, 1.45).toFixed(2);
 
         rose.style.left = `${(originX - Number(size) / 2).toFixed(1)}px`;
@@ -1524,7 +1951,6 @@ function spawnJoyBurst(originX, originY, count = 22) {
     }
 }
 
-/* ================= تطاير قلوب صغيرة عند النقر أو اللمس ================= */
 function spawnClickHearts(x, y, count = 6) {
     const symbols = ['💖', '✨', '🌸', '💕'];
     for (let i = 0; i < count; i++) {
@@ -1541,14 +1967,12 @@ function spawnClickHearts(x, y, count = 6) {
     }
 }
 
-/* ================= احتفال عند النقر المزدوج في أي مكان ================= */
 window.addEventListener('dblclick', (e) => {
-    if (e.target && e.target.closest && e.target.closest('button, input, a, .quiz-stage-card')) return;
+    if (e.target && e.target.closest && e.target.closest('button, input, a, .quiz-stage-card, .verse-stage-card')) return;
     spawnClickHearts(e.clientX, e.clientY, 12);
     spawnShootingStar();
 });
 
-/* ================= تأثير الآلة الكاتبة للرسالة ================= */
 function startTypewriter() {
     if (!typewriterEl) return;
     clearInterval(typeTimer);
@@ -1564,20 +1988,20 @@ function startTypewriter() {
     }, 38);
 }
 
-/* ================= تحديث مؤشر نبض الموسيقى ================= */
 function updateEqualizer() {
-    if (!equalizer || !song) return;
+    if (!equalizer) return;
+    const activeMedia = getActiveAudio();
     const currentVol = volumeSlider ? parseFloat(volumeSlider.value) : 0.85;
-    const isPlaying = !song.paused && !song.muted && currentVol > 0;
+    const isPlaying = Boolean(activeMedia && !activeMedia.paused && !activeMedia.muted && currentVol > 0);
     equalizer.classList.toggle('playing', isPlaying);
 }
 
-if (song) {
-    song.addEventListener('play', updateEqualizer);
-    song.addEventListener('pause', updateEqualizer);
-}
+[song, gameSong].forEach((mediaEl) => {
+    if (!mediaEl) return;
+    mediaEl.addEventListener('play', updateEqualizer);
+    mediaEl.addEventListener('pause', updateEqualizer);
+});
 
-/* ================= التحقق من كلمة السر ================= */
 function tryUnlock() {
     if (!input || !errorEl || !gate || !overlay) return;
 
@@ -1600,9 +2024,7 @@ function tryUnlock() {
 
         gate.hidden = true;
         overlay.hidden = false;
-        if (rosesRainEnabled) {
-            startHeartsRain();
-        }
+        if (rosesRainEnabled) startHeartsRain();
         startTypewriter();
 
         if (song) {
@@ -1631,7 +2053,6 @@ function tryUnlock() {
     }
 }
 
-/* ================= زر الهمسات المتجددة ================= */
 if (whisperBtn && whisperTextEl) {
     whisperBtn.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -1646,13 +2067,12 @@ if (whisperBtn && whisperTextEl) {
     });
 }
 
-/* ================= النقر في شاشة الرسالة لتطاير القلوب وإغلاق الإعدادات ================= */
 if (overlay) {
     overlay.addEventListener('click', (e) => {
         if (settingsPanel && !settingsPanel.hidden && !e.target.closest('#settingsPanel, #settingsBtn')) {
             closeSettings();
         }
-        if (e.target.closest('button, a, input, .audio-control-wrap, .settings-panel, #heartStageCard, #quizStageCard')) return;
+        if (e.target.closest('button, a, input, .audio-control-wrap, .settings-panel, #heartStageCard, #quizStageCard, #verseStageCard')) return;
         spawnClickHearts(e.clientX, e.clientY, 5);
     });
 }
@@ -1665,9 +2085,7 @@ if (togglePassBtn && input) {
     });
 }
 
-if (unlockBtn) {
-    unlockBtn.addEventListener('click', tryUnlock);
-}
+if (unlockBtn) unlockBtn.addEventListener('click', tryUnlock);
 
 if (input) {
     input.addEventListener('keydown', (e) => {
@@ -1687,16 +2105,14 @@ if (closeBtn) {
             input.type = 'password';
         }
         if (togglePassBtn) togglePassBtn.textContent = '👁️';
-        if (song) {
-            song.pause();
-            updateEqualizer();
-        }
+        if (song) song.pause();
+        if (gameSong) gameSong.pause();
+        updateEqualizer();
         clearInterval(typeTimer);
         stopHeartsRain();
     });
 }
 
-/* ================= منع تداخل لمس شريط الصوت مع التمرير أو القلوب ================= */
 if (audioControlWrap) {
     ['pointerdown', 'touchstart', 'touchmove'].forEach((evt) => {
         audioControlWrap.addEventListener(evt, (e) => {
@@ -1705,43 +2121,31 @@ if (audioControlWrap) {
     });
 }
 
-if (muteBtn && song) {
+if (muteBtn) {
     muteBtn.addEventListener('click', (e) => {
         e.stopPropagation();
+        const activeMedia = getActiveAudio();
         const currentVal = volumeSlider ? parseFloat(volumeSlider.value) : 0.85;
+        const isMuted = Boolean((activeMedia && activeMedia.muted) || currentVal === 0);
 
-        if (song.muted || currentVal === 0) {
+        if (isMuted) {
             const restoreVol = lastSavedVolume > 0 ? lastSavedVolume : 0.75;
             applyVolume(restoreVol);
         } else {
-            song.muted = true;
-            muteBtn.textContent = '🔇';
-            if (volumeSlider) {
-                volumeSlider.value = '0';
-                volumeSlider.style.setProperty('--vol-percent', '0%');
-            }
-            if (volumeValue) {
-                volumeValue.textContent = '0%';
-            }
-            if (gainNode && audioCtx) {
-                gainNode.gain.setTargetAtTime(0, audioCtx.currentTime, 0.015);
-            }
-            updateEqualizer();
+            applyVolume(0);
         }
     });
 }
 
-if (volumeSlider && song) {
+if (volumeSlider) {
     const handleSliderChange = (e) => {
         e.stopPropagation();
         applyVolume(parseFloat(e.target.value));
     };
-
     volumeSlider.addEventListener('input', handleSliderChange);
     volumeSlider.addEventListener('change', handleSliderChange);
 }
 
-/* ================= شرر لامع حول اسم شيماء ================= */
 if (scatterContainer) {
     scatterTimer = setInterval(() => {
         if (!gate || gate.hidden) return;
@@ -1751,7 +2155,6 @@ if (scatterContainer) {
 
         const rx = randomBetween(-75, 75).toFixed(1);
         const ry = randomBetween(-28, 28).toFixed(1);
-
         spark.style.left = `calc(50% + ${rx}px)`;
         spark.style.top = `calc(50% + ${ry}px)`;
 
@@ -1777,7 +2180,6 @@ if (scatterContainer) {
     }, isSmallScreen() ? 150 : 95);
 }
 
-/* ================= شرر يتبع مؤشر الماوس أو لمس الشاشة ================= */
 let lastMoveTime = 0;
 window.addEventListener('pointermove', (e) => {
     if (e.target && e.target.closest && e.target.closest('.audio-control-wrap, .settings-panel')) return;
@@ -1809,7 +2211,6 @@ function createSparkleParticle(x, y) {
     setTimeout(() => spark.remove(), parseFloat(duration) * 1000 + 60);
 }
 
-/* ================= تساقط الورد فوق الرسالة ================= */
 function startHeartsRain() {
     stopHeartsRain();
     if (!heartsRain || !rosesRainEnabled) return;
@@ -1823,9 +2224,7 @@ function startHeartsRain() {
         const rose = document.createElement('div');
         rose.className = 'real-rose rose-fall';
 
-        const size = mobile
-            ? randomBetween(64, 96).toFixed(0)
-            : randomBetween(86, 132).toFixed(0);
+        const size = mobile ? randomBetween(64, 96).toFixed(0) : randomBetween(86, 132).toFixed(0);
         const dur = randomBetween(5.2, 8.5).toFixed(2);
         const sway = randomBetween(-55, 55).toFixed(1);
 
@@ -1845,7 +2244,6 @@ function stopHeartsRain() {
     if (heartsRain) heartsRain.innerHTML = '';
 }
 
-/* ================= جزيئات الخلفية ================= */
 if (particlesContainer) {
     const SPARKLES = ['✨', '💖', '🦋'];
     const totalParticles = isSmallScreen() ? 8 : 14;
