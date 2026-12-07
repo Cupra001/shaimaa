@@ -11,8 +11,11 @@
 
 <body>
     <div class="bg-scene" aria-hidden="true"></div>
+    <div class="aurora-layer" aria-hidden="true"></div>
     <div class="smoke-layer" aria-hidden="true"></div>
     <div class="bloom-glow" aria-hidden="true"></div>
+    <canvas id="ambientCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
+    <div class="shooting-stars" id="shootingStars" aria-hidden="true"></div>
     <div class="particles" id="particles" aria-hidden="true"></div>
 
     <header class="top-header">
@@ -44,6 +47,10 @@
                 <span>افتحي الرسالة المزهرة 💐</span>
             </button>
 
+            <button type="button" class="gate-game-btn" id="openGameFromGateBtn">
+                <span>🕌 مسابقة الأسئلة الدينية (100 سؤال) 🎮</span>
+            </button>
+
             <p class="error" id="error" role="alert" aria-live="polite"></p>
             <p class="hint" id="hint" hidden>💡 تلميح: رقم مميز يجمعنا دائماً 💖</p>
         </div>
@@ -61,6 +68,7 @@
                 </div>
 
                 <div class="letter">
+                    <div class="letterShine" aria-hidden="true"></div>
                     <div class="letterSeal" aria-hidden="true">🌹</div>
                     <p class="letterTo pink-glow">إلى الغالية شـيـمـاء 💖</p>
                     <div class="hearts" aria-hidden="true">🌹✨💖</div>
@@ -79,10 +87,13 @@
                         <button type="button" class="whisper-btn" id="whisperBtn">همسة جديدة لقلبك 💌</button>
                     </div>
 
-                    <!-- زر فتح قلب الحب بجميع لغات العالم داخل الرسالة -->
-                    <div class="heart-trigger-wrap">
+                    <!-- أزرار الأنشطة التفاعلية داخل الرسالة -->
+                    <div class="letter-features-grid">
                         <button type="button" class="open-heart-btn" id="openHeartBtn">
                             <span>افتحي قلب اللغات 💖</span>
+                        </button>
+                        <button type="button" class="open-game-btn" id="openGameFromLetterBtn">
+                            <span>مسابقة الأسئلة الدينية 🕌🎮</span>
                         </button>
                     </div>
 
@@ -114,16 +125,10 @@
             <!-- عرض قلب الحب بجميع لغات العالم داخل الرسالة -->
             <div class="heart-view" id="heartView" hidden>
                 <div class="heart-stage-card theme-red font-ruqaa" id="heartStageCard">
-                    <!-- خلفية النجوم والشرارات التفاعلية -->
                     <canvas id="sparkleCanvas" aria-hidden="true"></canvas>
-
-                    <!-- خطوط المسارات القلبية الخافتة -->
                     <svg id="heartGuides" class="heart-guides" aria-hidden="true"></svg>
-
-                    <!-- حاوية الكلمات المتحركة على شكل القلب -->
                     <div id="wordsLayer" class="words-layer"></div>
 
-                    <!-- البطاقة الوسطية داخل القلب -->
                     <div class="center-card" id="centerCard" aria-live="polite">
                         <span class="center-pulse" aria-hidden="true">❤</span>
                         <h3 class="center-phrase" id="centerPhrase">أحبك</h3>
@@ -133,7 +138,105 @@
                 </div>
             </div>
 
-            <!-- شريط التحكم: الصوت وبجانبه زر الإعدادات -->
+            <!-- عرض لعبة المسابقة الإسلامية (100 سؤال) -->
+            <div class="game-view" id="gameView" hidden>
+                <div class="quiz-stage-card" id="quizStageCard">
+                    <!-- شريط الحالة العلوي للعبة -->
+                    <div class="quiz-top-bar">
+                        <div class="quiz-stats">
+                            <span class="quiz-badge q-count" id="quizCounter">السؤال 1 / 100</span>
+                            <span class="quiz-badge q-score" id="quizScore">النقاط: 0 ⭐</span>
+                            <span class="quiz-badge q-streak" id="quizStreak" title="سلسلة الإجابات المتتالية">🔥
+                                0</span>
+                        </div>
+
+                        <!-- مؤقت 20 ثانية دائري -->
+                        <div class="quiz-timer-wrap" id="quizTimerWrap" aria-label="الوقت المتبقي">
+                            <svg class="timer-ring" viewBox="0 0 48 48">
+                                <circle class="timer-ring-bg" cx="24" cy="24" r="20"></circle>
+                                <circle class="timer-ring-progress" id="timerRingProgress" cx="24" cy="24" r="20">
+                                </circle>
+                            </svg>
+                            <span class="timer-text" id="quizTimerText">20</span>
+                        </div>
+                    </div>
+
+                    <!-- شريط التقدم العام من 100 -->
+                    <div class="quiz-progress-track" aria-hidden="true">
+                        <div class="quiz-progress-fill" id="quizProgressFill" style="width: 1%;"></div>
+                    </div>
+
+                    <!-- إشعار التلميح أو تجديد المساعدات عند السؤال 50 -->
+                    <div class="quiz-banner" id="quizBanner" hidden aria-live="polite"></div>
+
+                    <!-- بطاقة السؤال والخيارات -->
+                    <div class="quiz-play-area" id="quizPlayArea">
+                        <div class="quiz-question-box">
+                            <p class="quiz-question-text" id="quizQuestionText">جاري تحميل السؤال...</p>
+                        </div>
+
+                        <div class="quiz-options-grid" id="quizOptionsGrid">
+                            <!-- تُولّد الأزرار الأربعة برمجياً -->
+                        </div>
+
+                        <!-- وسائل المساعدة -->
+                        <div class="lifelines-section">
+                            <div class="lifelines-header">
+                                <span class="lifelines-title">وسائل المساعدة (تُجدَّد عند السؤال 50 ✨)</span>
+                                <span class="lifelines-phase" id="lifelinesPhase">المرحلة الأولى (1 - 49)</span>
+                            </div>
+                            <div class="lifelines-bar" id="lifelinesBar">
+                                <button type="button" class="lifeline-btn" id="lifeline5050"
+                                    title="حذف إجابتين خاطئتين">
+                                    <span class="ll-icon">✂️</span>
+                                    <span class="ll-name">حذف إجابتين</span>
+                                    <span class="ll-status" id="status5050">متاحة</span>
+                                </button>
+                                <button type="button" class="lifeline-btn" id="lifelineFreeze"
+                                    title="إيقاف مؤقت الـ 20 ثانية لهذا السؤال">
+                                    <span class="ll-icon">⏸️</span>
+                                    <span class="ll-name">إيقاف الوقت</span>
+                                    <span class="ll-status" id="statusFreeze">متاحة</span>
+                                </button>
+                                <button type="button" class="lifeline-btn" id="lifelineHint"
+                                    title="عرض تلميح ذكي للإجابة">
+                                    <span class="ll-icon">💡</span>
+                                    <span class="ll-name">تلميح ذكي</span>
+                                    <span class="ll-status" id="statusHint">متاحة</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- شاشة النتيجة النهائية -->
+                    <div class="quiz-result-area" id="quizResultArea" hidden>
+                        <div class="result-trophy">🏆✨</div>
+                        <h3 class="result-title" id="resultTitle">ما شاء الله! أتممتِ المسابقة</h3>
+                        <p class="result-subtitle" id="resultSubtitle">بارك الله في علمكِ وزادكِ نوراً ومعرفة 🌸</p>
+
+                        <div class="result-stats-grid">
+                            <div class="res-stat-box">
+                                <span class="res-stat-label">مجموع النقاط</span>
+                                <span class="res-stat-val" id="finalScoreVal">0</span>
+                            </div>
+                            <div class="res-stat-box">
+                                <span class="res-stat-label">الإجابات الصحيحة</span>
+                                <span class="res-stat-val" id="finalCorrectVal">0 / 100</span>
+                            </div>
+                            <div class="res-stat-box">
+                                <span class="res-stat-label">أعلى نتيجة مسجلة</span>
+                                <span class="res-stat-val" id="highScoreVal">0</span>
+                            </div>
+                        </div>
+
+                        <button type="button" class="restart-quiz-btn" id="restartQuizBtn">
+                            <span>ابدئي من جديد بترتيب عشوائي 🔄</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شريط التحكم: الصوت وبجانبه زر الإعدادات وأزرار التنقل -->
             <div class="actions">
                 <div class="audio-control-wrap" id="audioControlWrap">
                     <button type="button" class="muteBtn" id="muteBtn" title="كتم / تشغيل"
@@ -157,10 +260,10 @@
             </div>
         </div>
 
-        <!-- لوحة الإعدادات المدمجة (تكون مغلقة افتراضياً عند فتح الرسالة أو القلب) -->
+        <!-- لوحة الإعدادات المدمجة -->
         <div class="settings-panel" id="settingsPanel" role="dialog" aria-label="تخصيص القلب والرسالة" hidden>
             <div class="settings-header">
-                <span class="settings-title">⚙️ تخصيص القلب والرسالة</span>
+                <span class="settings-title">⚙️ تخصيص القلب والتأثيرات</span>
                 <div class="settings-header-actions">
                     <button type="button" class="btn-play" id="togglePlayBtn">إيقاف مؤقت</button>
                     <button type="button" class="settings-close-btn" id="closeSettingsBtn"
@@ -171,7 +274,7 @@
             <!-- التحكم بالسرعة -->
             <div class="setting-row">
                 <div class="setting-label-row">
-                    <label for="speedRange" class="setting-label">سرعة الانسياب</label>
+                    <label for="speedRange" class="setting-label">سرعة انسياب القلب</label>
                     <span class="setting-val" id="speedValue" dir="ltr">1.0x</span>
                 </div>
                 <input type="range" id="speedRange" class="setting-slider" dir="ltr" min="0.2" max="2.5" step="0.1"
@@ -180,7 +283,7 @@
 
             <!-- اختيار نمط الخط -->
             <div class="setting-row">
-                <span class="setting-label">نمط الخط</span>
+                <span class="setting-label">نمط خط القلب</span>
                 <div class="chip-grid" data-control="font">
                     <button type="button" class="chip active" data-value="font-ruqaa">رقعة فني</button>
                     <button type="button" class="chip" data-value="font-amiri">أميري كلاسيكي</button>
@@ -190,7 +293,7 @@
 
             <!-- اختيار لوحة الألوان -->
             <div class="setting-row">
-                <span class="setting-label">لوحة الألوان</span>
+                <span class="setting-label">لوحة ألوان القلب</span>
                 <div class="chip-grid" data-control="theme">
                     <button type="button" class="chip active" data-value="theme-red">أحمر رومانسي</button>
                     <button type="button" class="chip" data-value="theme-pink">وردي حالم</button>
@@ -212,6 +315,12 @@
             <div class="setting-row setting-toggle-row">
                 <label for="toggleRosesRain" class="setting-label">تساقط الورد</label>
                 <input type="checkbox" id="toggleRosesRain" class="setting-switch" checked />
+            </div>
+
+            <!-- التأثيرات الضوئية الإضافية -->
+            <div class="setting-row setting-toggle-row">
+                <label for="toggleAmbientEffects" class="setting-label">أضواء وشهب متلألئة ✨</label>
+                <input type="checkbox" id="toggleAmbientEffects" class="setting-switch" checked />
             </div>
 
             <button type="button" class="reset-settings-btn" id="resetSettingsBtn">إعادة الضبط ↺</button>
