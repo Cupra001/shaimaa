@@ -407,6 +407,7 @@ function syncAudioTrack() {
     if (!inOverlay) {
         if (song) song.pause();
         if (gameSong) gameSong.pause();
+        syncSettingsAndGameMode();
         updateEqualizer();
         return;
     }
@@ -905,6 +906,7 @@ function closeSubViewsToLetter() {
     if (verseView) verseView.hidden = true;
     if (backToLetterBtn) backToLetterBtn.hidden = true;
     if (flightAssembly) flightAssembly.hidden = false;
+    syncSettingsAndGameMode();
     syncAudioTrack();
 }
 
@@ -1289,6 +1291,7 @@ function openQuizGame(fromGate = false) {
         if (closeBtn) closeBtn.textContent = 'إغلاق الرسالة 🌸';
     }
 
+    syncSettingsAndGameMode();
     syncAudioTrack();
     startNewQuizGame();
 }
@@ -1516,7 +1519,7 @@ function handleVerseAnswer(selectedIdx, eventObj) {
         verseTafsirBox.hidden = false;
     }
 
-    let tafsirLeft = 5;
+    let tafsirLeft = 10;
     if (verseTafsirCountdown) verseTafsirCountdown.textContent = `${tafsirLeft} ث`;
 
     verseState.tafsirTimerId = setInterval(() => {
@@ -1610,6 +1613,7 @@ function openVerseGame(fromGate = false) {
         if (closeBtn) closeBtn.textContent = 'إغلاق الرسالة 🌸';
     }
 
+    syncSettingsAndGameMode();
     syncAudioTrack();
     startNewVerseGame();
 }
@@ -1622,7 +1626,27 @@ function closeSettings() {
     settingsBtn.setAttribute('aria-expanded', 'false');
 }
 
+function isGameActive() {
+    const inGame = Boolean(gameView && !gameView.hidden);
+    const inVerse = Boolean(verseView && !verseView.hidden);
+    return inGame || inVerse;
+}
+
+function syncSettingsAndGameMode() {
+    const gameOn = isGameActive();
+    document.body.classList.toggle('game-mode', gameOn);
+
+    if (gameOn) {
+        closeSettings();
+        if (settingsBtn) settingsBtn.hidden = true;
+        if (settingsPanel) settingsPanel.hidden = true;
+    } else {
+        if (settingsBtn) settingsBtn.hidden = false;
+    }
+}
+
 function openSettings() {
+    if (isGameActive()) return;
     if (!settingsPanel || !settingsBtn) return;
     settingsPanel.hidden = false;
     settingsBtn.classList.add('active');
@@ -2107,6 +2131,7 @@ if (closeBtn) {
         if (togglePassBtn) togglePassBtn.textContent = '👁️';
         if (song) song.pause();
         if (gameSong) gameSong.pause();
+        syncSettingsAndGameMode();
         updateEqualizer();
         clearInterval(typeTimer);
         stopHeartsRain();
@@ -2271,4 +2296,19 @@ window.addEventListener('resize', () => {
             updateHeartLayout();
         }
     }, 200);
+});
+document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+        stopQuizTimer();
+        stopVerseTimers();
+        stopHeartAnimation();
+    } else {
+        if (heartView && !heartView.hidden) {
+            startHeartAnimation();
+        } else if (gameView && !gameView.hidden && !quizState.answered && quizResultArea && quizResultArea.hidden) {
+            startQuizTimer();
+        } else if (verseView && !verseView.hidden && !verseState.answered && verseResultArea && verseResultArea.hidden) {
+            startVerseTimer();
+        }
+    }
 });
