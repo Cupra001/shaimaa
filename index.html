@@ -6,6 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
     <title>🌸 شيماء ✨</title>
     <link rel="icon" type="image/png" href="icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;900&family=Great+Vibes&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="style.css" />
 </head>
 
@@ -67,8 +70,8 @@
         <div class="envelopeWrap">
             <div class="flightAssembly" id="flightAssembly">
                 <div class="wings" aria-hidden="true">
-                    <img class="wing wingLeft" src="wing.png" alt="" />
-                    <img class="wing wingRight" src="wing.png" alt="" />
+                    <img class="wing wingLeft" src="wing.webp" alt="" />
+                    <img class="wing wingRight" src="wing.webp" alt="" />
                 </div>
 
                 <div class="letter">
@@ -89,7 +92,7 @@
                     <figure class="bouquet-box">
                         <div class="bouquet-stage">
                             <video id="bouquetVideo" class="bouquet-video" src="bouquet.mp4" poster="bouquet-poster.jpg"
-                                muted playsinline webkit-playsinline preload="auto"
+                                muted playsinline webkit-playsinline preload="none"
                                 aria-label="بوكيه ورد يتفتح وحوله فراشة"></video>
                             <div class="bouquet-fx" id="bouquetFx" aria-hidden="true"></div>
                         </div>
@@ -409,8 +412,8 @@
     </div>
 
     <!-- صوت الرسالة المستقر (song.mp3) وصوت الألعاب (song1.mp3) -->
-    <audio id="song" src="song.mp3" loop preload="auto" playsinline webkit-playsinline></audio>
-    <audio id="gameSong" src="song1.mp3" loop preload="auto" playsinline webkit-playsinline></audio>
+    <audio id="song" src="song.mp3" loop preload="none" playsinline webkit-playsinline></audio>
+    <audio id="gameSong" src="song1.mp3" loop preload="none" playsinline webkit-playsinline></audio>
     <script src="script.js"></script>
 </body>
 

@@ -363,6 +363,9 @@ const isCoarsePointer = () => window.matchMedia('(pointer: coarse)').matches;
 const isAppleMobile = () =>
     /iPad|iPhone|iPod/.test(navigator.userAgent) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isLowPowerDevice = isSmallScreen() || isCoarsePointer() ||
+    (navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency <= 4) || prefersReducedMotion;
 
 let rainTimer = null;
 let scatterTimer = null;
@@ -373,7 +376,8 @@ let wrongAttempts = 0;
 let whisperIndex = 0;
 let lastSavedVolume = 0.85;
 let rosesRainEnabled = true;
-let ambientEffectsEnabled = true;
+let ambientEffectsEnabled = !prefersReducedMotion;
+if (toggleAmbientEffects) toggleAmbientEffects.checked = ambientEffectsEnabled;
 let letterUnlocked = false;
 let gameOpenedFromGate = false;
 
@@ -435,15 +439,21 @@ function syncAudioTrack() {
 const ambientOrbs = [];
 let ambientAnimId = null;
 
+let lastAmbientFrame = 0;
+let ambientLogicalWidth = 0;
+let ambientLogicalHeight = 0;
+
 function initAmbientCanvas() {
-    if (!ambientCanvas || !ambientCtx) return;
-    const width = window.innerWidth;
-    const height = window.innerHeight;
-    ambientCanvas.width = width;
-    ambientCanvas.height = height;
+    if (!ambientCanvas || !ambientCtx || !ambientEffectsEnabled) return;
+    ambientLogicalWidth = window.innerWidth;
+    ambientLogicalHeight = window.innerHeight;
+    const renderScale = isLowPowerDevice ? 0.52 : 0.68;
+    ambientCanvas.width = Math.max(1, Math.round(ambientLogicalWidth * renderScale));
+    ambientCanvas.height = Math.max(1, Math.round(ambientLogicalHeight * renderScale));
+    ambientCtx.setTransform(renderScale, 0, 0, renderScale, 0, 0);
 
     ambientOrbs.length = 0;
-    const count = isSmallScreen() ? 22 : 42;
+    const count = isLowPowerDevice ? 8 : 20;
     const colors = [
         'rgba(255, 224, 130, ',
         'rgba(255, 158, 195, ',
@@ -453,45 +463,51 @@ function initAmbientCanvas() {
 
     for (let i = 0; i < count; i++) {
         ambientOrbs.push({
-            x: Math.random() * width,
-            y: Math.random() * height,
-            r: Math.random() * 2.4 + 0.8,
-            vx: (Math.random() - 0.5) * 0.25,
-            vy: -(Math.random() * 0.35 + 0.1),
-            alpha: Math.random() * 0.55 + 0.2,
+            x: Math.random() * ambientLogicalWidth,
+            y: Math.random() * ambientLogicalHeight,
+            r: Math.random() * 1.8 + 0.7,
+            vx: (Math.random() - 0.5) * 0.22,
+            vy: -(Math.random() * 0.28 + 0.08),
+            alpha: Math.random() * 0.5 + 0.18,
             phase: Math.random() * Math.PI * 2,
-            speed: Math.random() * 0.02 + 0.008,
+            speed: Math.random() * 0.018 + 0.007,
             color: colors[i % colors.length]
         });
     }
 }
 
-function renderAmbientCanvas() {
+function renderAmbientCanvas(timestamp = 0) {
     if (!ambientCanvas || !ambientCtx) return;
-    if (!ambientEffectsEnabled) {
-        ambientCtx.clearRect(0, 0, ambientCanvas.width, ambientCanvas.height);
+    if (!ambientEffectsEnabled || document.hidden) {
+        ambientCtx.clearRect(0, 0, ambientLogicalWidth, ambientLogicalHeight);
         ambientAnimId = null;
         return;
     }
 
-    ambientCtx.clearRect(0, 0, ambientCanvas.width, ambientCanvas.height);
+    const frameInterval = isLowPowerDevice ? 50 : 34;
+    if (timestamp - lastAmbientFrame < frameInterval) {
+        ambientAnimId = requestAnimationFrame(renderAmbientCanvas);
+        return;
+    }
+    lastAmbientFrame = timestamp;
+
+    ambientCtx.clearRect(0, 0, ambientLogicalWidth, ambientLogicalHeight);
+    ambientCtx.shadowBlur = 0;
     for (const orb of ambientOrbs) {
         orb.x += orb.vx;
         orb.y += orb.vy;
         orb.phase += orb.speed;
 
         if (orb.y < -12) {
-            orb.y = ambientCanvas.height + 12;
-            orb.x = Math.random() * ambientCanvas.width;
+            orb.y = ambientLogicalHeight + 12;
+            orb.x = Math.random() * ambientLogicalWidth;
         }
-        if (orb.x < -12) orb.x = ambientCanvas.width + 12;
-        if (orb.x > ambientCanvas.width + 12) orb.x = -12;
+        if (orb.x < -12) orb.x = ambientLogicalWidth + 12;
+        if (orb.x > ambientLogicalWidth + 12) orb.x = -12;
 
         const a = orb.alpha * (0.5 + 0.5 * Math.sin(orb.phase));
         ambientCtx.beginPath();
         ambientCtx.fillStyle = `${orb.color}${a.toFixed(3)})`;
-        ambientCtx.shadowColor = `${orb.color}0.8)`;
-        ambientCtx.shadowBlur = 8;
         ambientCtx.arc(orb.x, orb.y, orb.r, 0, Math.PI * 2);
         ambientCtx.fill();
     }
@@ -499,16 +515,25 @@ function renderAmbientCanvas() {
     ambientAnimId = requestAnimationFrame(renderAmbientCanvas);
 }
 
+function stopAmbientEffects() {
+    if (ambientAnimId) cancelAnimationFrame(ambientAnimId);
+    ambientAnimId = null;
+    if (shootingStarTimer) clearInterval(shootingStarTimer);
+    shootingStarTimer = null;
+    if (ambientCtx) ambientCtx.clearRect(0, 0, ambientLogicalWidth, ambientLogicalHeight);
+    if (shootingStarsContainer) shootingStarsContainer.replaceChildren();
+}
+
 function startAmbientEffects() {
+    if (!ambientEffectsEnabled || document.hidden) return;
     initAmbientCanvas();
-    if (!ambientAnimId && ambientEffectsEnabled) {
-        ambientAnimId = requestAnimationFrame(renderAmbientCanvas);
-    }
+    if (!ambientAnimId) ambientAnimId = requestAnimationFrame(renderAmbientCanvas);
     startShootingStars();
 }
 
 function spawnShootingStar() {
     if (!shootingStarsContainer || !ambientEffectsEnabled || document.hidden) return;
+    if (shootingStarsContainer.childElementCount >= (isLowPowerDevice ? 1 : 2)) return;
     const star = document.createElement('div');
     star.className = 'shooting-star';
     star.style.left = `${randomBetween(35, 96).toFixed(1)}%`;
@@ -519,11 +544,10 @@ function spawnShootingStar() {
 
 function startShootingStars() {
     if (shootingStarTimer) clearInterval(shootingStarTimer);
+    if (!ambientEffectsEnabled || document.hidden) return;
     shootingStarTimer = setInterval(() => {
-        if (ambientEffectsEnabled) {
-            spawnShootingStar();
-        }
-    }, 4800);
+        if (ambientEffectsEnabled && !document.hidden) spawnShootingStar();
+    }, isLowPowerDevice ? 9000 : 6500);
 }
 
 startAmbientEffects();
@@ -713,7 +737,7 @@ function applyHeartWordColors() {
 
 function initHeartAmbientStars(width, height) {
     ambientStars.length = 0;
-    const count = 55;
+    const count = isLowPowerDevice ? 22 : 42;
     for (let i = 0; i < count; i++) {
         ambientStars.push({
             x: Math.random() * width,
@@ -833,12 +857,20 @@ function renderHeartParticles() {
     }
 }
 
+let lastHeartFrame = 0;
+
 function animateHeart(now) {
     if (!heartView || heartView.hidden) {
         heartAnimId = null;
         return;
     }
 
+    const frameInterval = isLowPowerDevice ? 34 : 16;
+    if (now - lastHeartFrame < frameInterval) {
+        heartAnimId = requestAnimationFrame(animateHeart);
+        return;
+    }
+    lastHeartFrame = now;
     const dt = Math.min((now - lastHeartTime) / 1000, 0.05);
     lastHeartTime = now;
 
@@ -1789,8 +1821,8 @@ if (toggleAmbientEffects) {
         ambientEffectsEnabled = e.target.checked;
         if (ambientEffectsEnabled) {
             startAmbientEffects();
-        } else if (ambientCanvas && ambientCtx) {
-            ambientCtx.clearRect(0, 0, ambientCanvas.width, ambientCanvas.height);
+        } else {
+            stopAmbientEffects();
         }
     });
 }
@@ -1803,15 +1835,16 @@ if (resetSettingsBtn) {
         heartState.theme = 'theme-red';
         heartState.font = 'font-ruqaa';
         rosesRainEnabled = true;
-        ambientEffectsEnabled = true;
+        ambientEffectsEnabled = !prefersReducedMotion;
 
         if (togglePlayBtn) togglePlayBtn.textContent = 'إيقاف مؤقت';
         if (speedRange) speedRange.value = '1';
         if (speedValue) speedValue.textContent = '1.0x';
         if (toggleRosesRain) toggleRosesRain.checked = true;
-        if (toggleAmbientEffects) toggleAmbientEffects.checked = true;
+        if (toggleAmbientEffects) toggleAmbientEffects.checked = ambientEffectsEnabled;
 
-        startAmbientEffects();
+        if (ambientEffectsEnabled) startAmbientEffects();
+        else stopAmbientEffects();
 
         if (heartStageCard) {
             heartStageCard.classList.remove(
@@ -1902,13 +1935,13 @@ function initFloatingRoses() {
     rosesField.innerHTML = '';
 
     const mobile = isSmallScreen();
-    const count = mobile ? 10 : 16;
+    const count = mobile ? 4 : 8;
 
     for (let i = 0; i < count; i++) {
         const rose = document.createElement('div');
         rose.className = 'real-rose rose-float';
 
-        const size = mobile ? randomBetween(62, 92).toFixed(0) : randomBetween(82, 128).toFixed(0);
+        const size = mobile ? randomBetween(46, 68).toFixed(0) : randomBetween(62, 94).toFixed(0);
         const dur = randomBetween(9, 15.5).toFixed(2);
         const delay = (-randomBetween(0, 14)).toFixed(2);
         const sway = randomBetween(-65, 65).toFixed(1);
@@ -1946,19 +1979,19 @@ if (gate && !isCoarsePointer()) {
 
 function spawnJoyBurst(originX, originY, count = 22) {
     const mobile = isSmallScreen();
-    const actualCount = mobile ? Math.min(count, 14) : count;
+    const actualCount = mobile ? Math.min(count, 9) : Math.min(count, 18);
 
     for (let i = 0; i < actualCount; i++) {
         const rose = document.createElement('div');
         rose.className = 'real-rose rose-burst';
 
         const angle = (Math.PI * 2 * i) / actualCount + randomBetween(-0.25, 0.25);
-        const dist = randomBetween(85, mobile ? 150 : 210);
+        const dist = randomBetween(65, mobile ? 115 : 170);
         const tx = Math.cos(angle) * dist;
         const ty = Math.sin(angle) * dist - 25;
         const rot = randomBetween(-220, 220).toFixed(0);
         const dur = randomBetween(0.95, 1.45).toFixed(2);
-        const size = mobile ? randomBetween(56, 82).toFixed(0) : randomBetween(72, 108).toFixed(0);
+        const size = mobile ? randomBetween(42, 62).toFixed(0) : randomBetween(58, 82).toFixed(0);
         const endScale = randomBetween(1.05, 1.45).toFixed(2);
 
         rose.style.left = `${(originX - Number(size) / 2).toFixed(1)}px`;
@@ -1976,6 +2009,7 @@ function spawnJoyBurst(originX, originY, count = 22) {
 }
 
 function spawnClickHearts(x, y, count = 6) {
+    if (isCoarsePointer()) count = Math.min(count, 4);
     const symbols = ['💖', '✨', '🌸', '💕'];
     for (let i = 0; i < count; i++) {
         const el = document.createElement('span');
@@ -2049,6 +2083,7 @@ function tryUnlock() {
         gate.hidden = true;
         overlay.hidden = false;
         if (rosesRainEnabled) startHeartsRain();
+        stopScatterSparkles();
         startTypewriter();
 
         if (song) {
@@ -2124,6 +2159,7 @@ if (closeBtn) {
         gameOpenedFromGate = false;
         if (overlay) overlay.hidden = true;
         if (gate) gate.hidden = false;
+        startScatterSparkles();
         if (input) {
             input.value = '';
             input.type = 'password';
@@ -2171,51 +2207,59 @@ if (volumeSlider) {
     volumeSlider.addEventListener('change', handleSliderChange);
 }
 
-if (scatterContainer) {
-    scatterTimer = setInterval(() => {
-        if (!gate || gate.hidden) return;
+function spawnScatterSparkle() {
+    if (!scatterContainer || !gate || gate.hidden || document.hidden) return;
+    if (scatterContainer.childElementCount >= (isLowPowerDevice ? 4 : 8)) return;
 
-        const spark = document.createElement('div');
-        spark.className = 'scatter-sparkle';
-
-        const rx = randomBetween(-75, 75).toFixed(1);
-        const ry = randomBetween(-28, 28).toFixed(1);
-        spark.style.left = `calc(50% + ${rx}px)`;
-        spark.style.top = `calc(50% + ${ry}px)`;
-
-        const size = randomBetween(7, 19).toFixed(0);
-        spark.style.width = `${size}px`;
-        spark.style.height = `${size}px`;
-
-        const startX = randomBetween(-11, 11).toFixed(0);
-        const startY = randomBetween(-11, 11).toFixed(0);
-        const endX = (parseFloat(startX) + randomBetween(-28, 28)).toFixed(0);
-        const endY = (parseFloat(startY) + randomBetween(-28, 28) - 18).toFixed(0);
-
-        spark.style.setProperty('--sx1', `${startX}px`);
-        spark.style.setProperty('--sy1', `${startY}px`);
-        spark.style.setProperty('--sx2', `${endX}px`);
-        spark.style.setProperty('--sy2', `${endY}px`);
-
-        const duration = randomBetween(0.75, 1.5).toFixed(2);
-        spark.style.animationDuration = `${duration}s`;
-
-        scatterContainer.appendChild(spark);
-        setTimeout(() => spark.remove(), parseFloat(duration) * 1000 + 60);
-    }, isSmallScreen() ? 150 : 95);
+    const spark = document.createElement('div');
+    spark.className = 'scatter-sparkle';
+    const rx = randomBetween(-75, 75).toFixed(1);
+    const ry = randomBetween(-28, 28).toFixed(1);
+    spark.style.left = `calc(50% + ${rx}px)`;
+    spark.style.top = `calc(50% + ${ry}px)`;
+    const size = randomBetween(7, 16).toFixed(0);
+    spark.style.width = `${size}px`;
+    spark.style.height = `${size}px`;
+    const startX = randomBetween(-11, 11).toFixed(0);
+    const startY = randomBetween(-11, 11).toFixed(0);
+    const endX = (parseFloat(startX) + randomBetween(-24, 24)).toFixed(0);
+    const endY = (parseFloat(startY) + randomBetween(-24, 24) - 18).toFixed(0);
+    spark.style.setProperty('--sx1', `${startX}px`);
+    spark.style.setProperty('--sy1', `${startY}px`);
+    spark.style.setProperty('--sx2', `${endX}px`);
+    spark.style.setProperty('--sy2', `${endY}px`);
+    const duration = randomBetween(0.75, 1.4).toFixed(2);
+    spark.style.animationDuration = `${duration}s`;
+    scatterContainer.appendChild(spark);
+    setTimeout(() => spark.remove(), parseFloat(duration) * 1000 + 60);
 }
+
+function startScatterSparkles() {
+    if (!scatterContainer || scatterTimer || prefersReducedMotion) return;
+    scatterTimer = setInterval(spawnScatterSparkle, isLowPowerDevice ? 420 : 230);
+}
+
+function stopScatterSparkles() {
+    if (scatterTimer) clearInterval(scatterTimer);
+    scatterTimer = null;
+    if (scatterContainer) scatterContainer.replaceChildren();
+}
+
+startScatterSparkles();
 
 let lastMoveTime = 0;
 window.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse' || isCoarsePointer() || document.hidden) return;
     if (e.target && e.target.closest && e.target.closest('.audio-control-wrap, .settings-panel')) return;
     const now = performance.now();
-    const minInterval = e.pointerType === 'touch' ? 95 : 55;
+    const minInterval = 105;
     if (now - lastMoveTime < minInterval) return;
     lastMoveTime = now;
     createSparkleParticle(e.clientX, e.clientY);
 }, { passive: true });
 
 function createSparkleParticle(x, y) {
+    if (document.querySelectorAll('.mouse-sparkle').length >= 10) return;
     const spark = document.createElement('div');
     spark.className = 'mouse-sparkle';
 
@@ -2241,15 +2285,17 @@ function startHeartsRain() {
     if (!heartsRain || !rosesRainEnabled) return;
 
     const mobile = isSmallScreen();
-    const intervalMs = mobile ? 520 : 360;
+    const intervalMs = mobile ? 1050 : 760;
+    const maxActiveRoses = mobile ? 5 : 8;
 
     rainTimer = setInterval(() => {
-        if (!heartsRain || (overlay && overlay.hidden) || !rosesRainEnabled) return;
+        if (!heartsRain || (overlay && overlay.hidden) || !rosesRainEnabled || document.hidden) return;
+        if (heartsRain.childElementCount >= maxActiveRoses) return;
 
         const rose = document.createElement('div');
         rose.className = 'real-rose rose-fall';
 
-        const size = mobile ? randomBetween(64, 96).toFixed(0) : randomBetween(86, 132).toFixed(0);
+        const size = mobile ? randomBetween(48, 72).toFixed(0) : randomBetween(66, 94).toFixed(0);
         const dur = randomBetween(5.2, 8.5).toFixed(2);
         const sway = randomBetween(-55, 55).toFixed(1);
 
@@ -2289,7 +2335,7 @@ window.addEventListener('resize', () => {
     clearTimeout(resizeTimeout);
     resizeTimeout = setTimeout(() => {
         initFloatingRoses();
-        if (ambientEffectsEnabled) {
+        if (ambientEffectsEnabled && !document.hidden) {
             initAmbientCanvas();
         }
         if (heartView && !heartView.hidden) {
@@ -2302,7 +2348,14 @@ document.addEventListener('visibilitychange', () => {
         stopQuizTimer();
         stopVerseTimers();
         stopHeartAnimation();
+        stopAmbientEffects();
+        stopHeartsRain();
+        stopScatterSparkles();
+        if (bouquetVideo) bouquetVideo.pause();
     } else {
+        startAmbientEffects();
+        if (gate && !gate.hidden) startScatterSparkles();
+        if (overlay && !overlay.hidden && rosesRainEnabled) startHeartsRain();
         if (heartView && !heartView.hidden) {
             startHeartAnimation();
         } else if (gameView && !gameView.hidden && !quizState.answered && quizResultArea && quizResultArea.hidden) {
@@ -2318,25 +2371,40 @@ document.addEventListener('visibilitychange', () => {
 const bouquetVideo = document.getElementById('bouquetVideo');
 
 if (bouquetVideo) {
-    const playBouquet = () => bouquetVideo.play().catch(() => { });
-
-    // يبدأ عند ظهوره على الشاشة ويتوقف عند اختفائه
-    new IntersectionObserver(([entry]) => {
-        if (entry.intersectionRatio >= 0.35) {
-            if (!bouquetVideo.ended) playBouquet();
-        } else {
-            bouquetVideo.pause();
+    const playBouquet = () => {
+        if (document.hidden || (overlay && overlay.hidden)) return;
+        if (bouquetVideo.preload === 'none') {
+            bouquetVideo.preload = 'metadata';
+            bouquetVideo.load();
         }
-    }, { threshold: [0, 0.35] }).observe(bouquetVideo);
+        bouquetVideo.play().catch(() => { });
+    };
+
+    // لا يتم تحميل الفيديو أو تشغيله إلا عندما تظهر الرسالة والبوكيه على الشاشة.
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting && entry.intersectionRatio >= 0.25 && overlay && !overlay.hidden) {
+                if (!bouquetVideo.ended) playBouquet();
+            } else {
+                bouquetVideo.pause();
+            }
+        }, { threshold: [0, 0.25] }).observe(bouquetVideo);
+    }
 
     bouquetVideo.addEventListener('click', (e) => {
         e.stopPropagation();
-        bouquetVideo.currentTime = 0;
+        if (bouquetVideo.preload === 'none') {
+            bouquetVideo.preload = 'auto';
+            bouquetVideo.load();
+        }
+        try { bouquetVideo.currentTime = 0; } catch (_) { /* wait for metadata if needed */ }
         playBouquet();
     });
 
-    // عند إغلاق الرسالة يعود البوكيه إلى البداية
-    if (closeBtn) closeBtn.addEventListener('click', () => { bouquetVideo.currentTime = 0; });
+    if (closeBtn) closeBtn.addEventListener('click', () => {
+        bouquetVideo.pause();
+        try { bouquetVideo.currentTime = 0; } catch (_) { }
+    });
 }
 
 /* ================= قلوب ولمعان تتحرك دائماً فوق البوكيه ================= */
@@ -2344,7 +2412,8 @@ const bouquetFx = document.getElementById('bouquetFx');
 
 if (bouquetFx) {
     const FX_SYMBOLS = ['✨', '💖', '🌸', '✨', '🦋', '✨'];
-    for (let i = 0; i < 18; i++) {
+    const bouquetFxCount = isLowPowerDevice ? 5 : 8;
+    for (let i = 0; i < bouquetFxCount; i++) {
         const item = document.createElement('span');
         item.textContent = FX_SYMBOLS[i % FX_SYMBOLS.length];
         item.style.left = `${randomBetween(2, 90).toFixed(1)}%`;
