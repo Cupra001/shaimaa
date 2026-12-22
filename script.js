@@ -2312,3 +2312,45 @@ document.addEventListener('visibilitychange', () => {
         }
     }
 });
+
+
+/* ================= تشغيل بوكيه الورد داخل الرسالة ================= */
+const bouquetVideo = document.getElementById('bouquetVideo');
+
+if (bouquetVideo) {
+    const playBouquet = () => bouquetVideo.play().catch(() => { });
+
+    // يبدأ عند ظهوره على الشاشة ويتوقف عند اختفائه
+    new IntersectionObserver(([entry]) => {
+        if (entry.intersectionRatio >= 0.35) {
+            if (!bouquetVideo.ended) playBouquet();
+        } else {
+            bouquetVideo.pause();
+        }
+    }, { threshold: [0, 0.35] }).observe(bouquetVideo);
+
+    bouquetVideo.addEventListener('click', (e) => {
+        e.stopPropagation();
+        bouquetVideo.currentTime = 0;
+        playBouquet();
+    });
+
+    // عند إغلاق الرسالة يعود البوكيه إلى البداية
+    if (closeBtn) closeBtn.addEventListener('click', () => { bouquetVideo.currentTime = 0; });
+}
+
+/* ================= قلوب ولمعان تتحرك دائماً فوق البوكيه ================= */
+const bouquetFx = document.getElementById('bouquetFx');
+
+if (bouquetFx) {
+    const FX_SYMBOLS = ['✨', '💖', '🌸', '✨', '🦋', '✨'];
+    for (let i = 0; i < 18; i++) {
+        const item = document.createElement('span');
+        item.textContent = FX_SYMBOLS[i % FX_SYMBOLS.length];
+        item.style.left = `${randomBetween(2, 90).toFixed(1)}%`;
+        item.style.fontSize = `${randomBetween(10, 20).toFixed(0)}px`;
+        item.style.animationDuration = `${randomBetween(5, 10).toFixed(1)}s`;
+        item.style.animationDelay = `${(-randomBetween(0, 10)).toFixed(1)}s`;
+        bouquetFx.appendChild(item);
+    }
+}

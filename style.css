@@ -2686,3 +2686,102 @@ body {
         margin-top: 8px;
     }
 }
+
+
+/* ================= بوكيه الورد داخل الرسالة ================= */
+.bouquet-box {
+    margin: 8px auto 12px;
+    width: min(100%, 300px);
+}
+
+.bouquet-video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    background: #000;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 215, 232, 0.7);
+    box-shadow: 0 10px 26px rgba(60, 15, 45, 0.45);
+    cursor: pointer;
+}
+
+.bouquet-box figcaption {
+    margin-top: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff7fa;
+    text-shadow: 0 1px 4px rgba(40, 10, 30, 0.8);
+}
+
+/* ================= تأثيرات البوكيه الدائمة ================= */
+.bouquet-stage {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    animation: bouquetGlow 3s ease-in-out infinite alternate;
+}
+
+.bouquet-video {
+    box-shadow: none;
+    animation: bouquetBreathe 5s ease-in-out infinite alternate;
+}
+
+.bouquet-fx {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.bouquet-fx span {
+    position: absolute;
+    bottom: -10%;
+    opacity: 0;
+    animation: bouquetRise linear infinite;
+}
+
+@keyframes bouquetGlow {
+    from {
+        box-shadow: 0 0 10px rgba(255, 140, 190, 0.5);
+    }
+
+    to {
+        box-shadow: 0 0 30px rgba(255, 210, 110, 0.9);
+    }
+}
+
+@keyframes bouquetBreathe {
+    from {
+        transform: scale(1) rotate(-0.8deg);
+    }
+
+    to {
+        transform: scale(1.05) rotate(0.8deg);
+    }
+}
+
+@keyframes bouquetRise {
+    0% {
+        bottom: -10%;
+        opacity: 0;
+        transform: translateX(0) rotate(0deg);
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    50% {
+        transform: translateX(18px) rotate(160deg);
+    }
+
+    85% {
+        opacity: 0.9;
+    }
+
+    100% {
+        bottom: 105%;
+        opacity: 0;
+        transform: translateX(-12px) rotate(340deg);
+    }
+}
